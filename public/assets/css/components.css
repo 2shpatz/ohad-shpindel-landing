@@ -460,6 +460,19 @@
   transform: none;
 }
 
+.field-note {
+  display: block;
+  margin-block-start: 8px;
+  font-size: var(--fs-xs);
+  color: var(--text-muted);
+}
+
+.field-note a {
+  color: var(--accent-primary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 /* Honeypot: hidden from humans, visible to naive bots. */
 .hp-field {
   position: absolute;

@@ -1445,6 +1445,9 @@ const Render = (() => {
                 <textarea id="cf-message" name="message" rows="6"
                           placeholder="${esc(f.message.placeholder)}" required></textarea>
                 <span class="field-error" data-error-for="message"></span>
+                ${f.filesNote && has(m.email) ? `<small class="field-note">${
+                  esc(f.filesNote).replace('{email}',
+                    `<a href="mailto:${esc(m.email)}" class="ltr">${esc(m.email)}</a>`)}</small>` : ''}
               </div>
 
               <div class="hp-field" aria-hidden="true">

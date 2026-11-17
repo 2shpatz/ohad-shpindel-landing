@@ -468,6 +468,10 @@ const SITE_CONTENT = {
       email: { label: 'אימייל', placeholder: 'you@example.com' },
       phone: { label: 'טלפון', placeholder: '', optional: true },
       message: { label: 'מה בא לך לספר לי?', placeholder: 'עדיף בחרוזים' },
+      // A line under the form for anyone who wants to send files: the form
+      // itself has no attachments, so it points at meta.email instead.
+      // `{email}` becomes a mailto link to that address. Set to null to hide it.
+      filesNote: 'רוצה לצרף קבצים? שלחו מייל ישירות ל-{email} וצרפו אותם שם.',
       submit: 'שליחה',
       sending: 'שולח…',
       success: 'ההודעה נשלחה. תודה - אחזור אליך בקרוב.',
@@ -502,6 +506,18 @@ const SITE_CONTENT = {
             {
               app: 'ייעוץ שינה - Spill It Out',
               url: 'https://chat.whatsapp.com/E02rdy9iOjl0yidufWtlpx',
+            },
+          ],
+        },
+        {
+          app: 'קהילת\nאירוע פרוע',
+          // TODO: the community join link. Until it is set, the card shows only
+          // the group below (render.js skips the lead link when `url` is empty).
+          url: '',
+          groups: [
+            {
+              app: 'תמיכה - אירוע פרוע',
+              url: 'https://chat.whatsapp.com/HrTyFwViafZ1pIJ2VYwChJ',
             },
           ],
         },
