@@ -697,15 +697,50 @@ button { font: inherit; color: inherit; }
   border-radius: 6px 10px 7px 12px;
   box-shadow: 1px 2px 1px var(--ph-contact), 12px 20px 32px var(--ph-cast);
 }
+@media (max-width: 480px) { .story-paper { padding-inline: 1.1rem; } }
 @media (min-width: 640px) { .story-paper { padding: 3rem 3rem 2.5rem; } }
-.story-body { display: grid; gap: 1rem; font-size: 1.125rem; line-height: 1.85; }
-.story-placeholder {
-  padding: 1rem 1.25rem;
-  border: 2px dashed var(--ph-lavender);
-  border-radius: 0.75rem;
-  color: var(--ph-muted);
-  font-style: italic;
+/* The story: centred, one thought per line (the <br>s in the HTML are the
+   line breaks of the telling), with room between the paragraphs. */
+.story-body {
+  display: grid;
+  gap: 1.4rem;
+  font-size: 1.125rem;
+  line-height: 1.85;
+  text-align: center;
+  /* balance: on a phone the long lines wrap evenly instead of leaving one
+     word (or one emoji) alone on the last line */
+  text-wrap: balance;
 }
+/* one line of the telling; on a narrow screen it wraps evenly on its own */
+.story-body .ln { display: block; text-wrap: balance; }
+.story-lead {
+  font-size: 1.3em;
+  font-weight: 800;
+  line-height: 1.6;
+  color: var(--ph-purple);
+}
+.story-wish {
+  font-size: 1.15em;
+  font-weight: 700;
+  color: var(--ph-purple);
+}
+.story-note {
+  margin-top: 0.4rem;
+  padding: 1rem 1.25rem 1.1rem;
+  border: 2px dashed var(--ph-lavender);
+  border-radius: 0.9rem;
+  background: rgb(255 209 102 / 0.18);
+  font-size: 0.95em;
+  line-height: 1.75;
+  color: var(--ph-ink);
+}
+.story-note-title {
+  display: block;
+  margin-bottom: 0.2rem;
+  font-weight: 800;
+  color: var(--ph-purple);
+}
+@media (min-width: 640px) { .story-body { font-size: 1.2rem; } }
 .note-next { margin-top: 3rem; }
 
 /* ---------- 3. plans ---------- */
@@ -756,6 +791,18 @@ button { font: inherit; color: inherit; }
 .pc-sub { font-size: clamp(0.75rem, 2.4vw, 0.95rem); font-weight: 700; line-height: 1.25; color: var(--ph-ink); }
 .is-free .pc-sub { display: none; }
 @media (min-width: 640px) { .is-free .pc-sub { display: block; } }
+/* the full plan's price: clearly smaller than the free plan's ₪0 */
+.pc-price-full { margin-top: 0.2rem; font-size: clamp(1.05rem, 3.8vw, 1.9rem); color: var(--ph-purple); }
+/* a handwritten aside under the price */
+.pc-whim {
+  margin-top: 0.15rem;
+  font-family: var(--font-note);
+  font-size: clamp(0.8rem, 2.6vw, 1.05rem);
+  line-height: 1.15;
+  color: var(--ph-muted);
+  rotate: -3deg;
+  text-wrap: balance;
+}
 .pc-link {
   display: inline-flex;
   align-items: center;
@@ -765,8 +812,11 @@ button { font: inherit; color: inherit; }
   font-size: clamp(0.85rem, 2.6vw, 1rem);
   color: var(--ph-purple);
   text-decoration: underline;
+  text-decoration-color: var(--ph-pink);
+  text-decoration-thickness: 2px;
   text-underline-offset: 3px;
 }
+.pc-link:hover { text-decoration-color: var(--ph-purple); }
 .pc-badge {
   --burst: var(--ph-pink);
   position: absolute;

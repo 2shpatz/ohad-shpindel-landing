@@ -77,6 +77,7 @@
   <symbol id="i-images" viewBox="0 0 24 24"><path d="M18 22H4a2 2 0 0 1-2-2V6"/><path d="m22 13-1.296-1.296a2.41 2.41 0 0 0-3.408 0L11 18"/><circle cx="12" cy="8" r="2"/><rect width="16" height="16" x="6" y="2" rx="2"/></symbol>
   <symbol id="i-palette" viewBox="0 0 24 24"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></symbol>
   <symbol id="i-blocks" viewBox="0 0 24 24"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></symbol>
   <symbol id="i-image" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></symbol>
   <symbol id="i-type" viewBox="0 0 24 24"><path d="M4 7V4h16v3"/><path d="M9 20h6"/><path d="M12 4v16"/></symbol>
   <symbol id="i-music" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></symbol>
@@ -212,9 +213,18 @@
       <div class="story-paper ph-slap" style="--r:.6deg">
         <span class="ph-tape tape-a" aria-hidden="true"></span>
         <span class="ph-tape tape-b" aria-hidden="true"></span>
+        <!-- STORY: one <p> per paragraph, one <span class="ln"> per line inside it
+             (each line wraps evenly on its own on a phone). .story-lead = the opening,
+             .story-wish = the closing wish, .story-note = the small note at the end.
+             Keep &nbsp; between a word and the emoji after it so the emoji never
+             drops to a line of its own. -->
         <div class="story-body">
-          <!-- STORY: כאן הסיפור שלך. אפשר לכתוב כמה פסקאות, כל פסקה בתוך <p>...</p>, ולמחוק את הפסקה עם class="story-placeholder". -->
-          <p class="story-placeholder">כאן יבוא הסיפור שמאחורי אירוע פרוע: איך הכל התחיל, למה בניתי את האתר, ולמה החלטתי שרוב מה שהוא נותן יהיה בחינם.</p>
+          <p class="story-lead"><span class="ln">אז שמעו את הסיפור:</span><span class="ln">גיסתי מתחתנת!&nbsp;💍</span><span class="ln">מזל טוב, יהההה!&nbsp;🎉</span></p>
+          <p><span class="ln">וברור שפונים לאוהד, מהנדס תשתיות ו&#8209;DevOps&nbsp;👨‍💻</span><span class="ln">שיבנה אפליקציה בחינם,</span><span class="ln">במקום לשלם אלפים&nbsp;💸 לכל מיני חברות</span><span class="ln">שמחכות לזוגות צעירים כמו חבורת צבועים...&nbsp;🙄</span></p>
+          <p><span class="ln">לא משנה. בקיצור, הכנתי אפליקציה עם כל האפשרויות שיכולתי&nbsp;🛠️</span><span class="ln">ויאללה, למה לא לתת אותה בחינם לכולם?&nbsp;🎁</span></p>
+          <p><span class="ln">הרשת מוצפת במיליון אפליקציות זהות,</span><span class="ln">ואנחנו חיים בעידן שכל אחד יכול לבנות לעצמו אפליקציה.</span><span class="ln">אז הנה, קחו, עשיתי לכם את העבודה הקשה&nbsp;💪</span></p>
+          <p class="story-wish"><span class="ln">מקווה שתיהנו&nbsp;😊</span><span class="ln">ומזל טוב לכולם, לכל עם ישראל!</span><span class="ln">מגיע לנו!&nbsp;💙🤍</span></p>
+          <p class="story-note"><span class="story-note-title">📝 הערה קטנה</span><span class="ln">בשביל כל דבר שבחינם צריך לעבוד טיפה&nbsp;😉</span><span class="ln">תהליך הקמת האתר לוקח קצת זמן ומאמץ, אבל בסופו של דבר זה שווה את זה:</span><span class="ln">אתר אישי שלכם, לכל החיים, לכל האירועים שלכם, ובחינם!&nbsp;✨</span></p>
         </div>
       </div>
     </article>
@@ -257,7 +267,9 @@
         <div class="plan-card is-full ph-slap" style="--r:2.5deg;--d:.25s">
           <span class="pc-name">מלא</span>
           <span class="pc-sub">תשלום חד-פעמי</span>
-          <a class="pc-link" href="/#contact">לפרטים</a>
+          <span class="pc-price pc-price-full" dir="ltr">₪5,990</span>
+          <span class="pc-whim">סתם מספר שעלה לי לראש</span>
+          <a class="pc-link" href="/#contact">דברו איתי</a>
         </div>
       </div>
 
@@ -281,6 +293,12 @@
               <tr><th scope="row"><div class="rh"><span class="ic-chip"><svg class="ic" aria-hidden="true"><use href="#i-users"/></svg></span><span class="feat">כמה מוזמנים שתרצו</span></div></th><td class="c-free"><span class="v" role="img" aria-label="כלול"></span></td><td><span class="v" role="img" aria-label="כלול"></span></td></tr>
               <tr><th scope="row"><div class="rh"><span class="ic-chip"><svg class="ic" aria-hidden="true"><use href="#i-layout"/></svg></span><span class="feat">כמה עמודי אורחים שתרצו</span></div></th><td class="c-free"><span class="v" role="img" aria-label="כלול"></span></td><td><span class="v" role="img" aria-label="כלול"></span></td></tr>
               <tr><th scope="row"><div class="rh"><span class="ic-chip"><svg class="ic" aria-hidden="true"><use href="#i-images"/></svg></span><span class="feat">כמה תמונות ואלבומים שתרצו</span></div></th><td class="c-free"><span class="v" role="img" aria-label="כלול"></span></td><td><span class="v" role="img" aria-label="כלול"></span></td></tr>
+              <tr><th scope="row"><div class="rh"><span class="ic-chip"><svg class="ic" aria-hidden="true"><use href="#i-refresh"/></svg></span><span class="feat">עדכוני תוכנה לאתר<small>אוטומטיים או ידניים, איך שתבחרו</small></span></div></th><td class="c-free"><span class="v" role="img" aria-label="כלול"></span></td><td><span class="v" role="img" aria-label="כלול"></span></td></tr>
+            </tbody>
+
+            <tbody data-reveal class="only-full">
+              <tr class="cat"><th colspan="3" scope="rowgroup"><span class="cat-label ph-slap" style="--r:1.5deg"><svg class="ic" aria-hidden="true"><use href="#i-crown"/></svg>רק במסלול המלא</span></th></tr>
+              <tr><th scope="row"><div class="rh"><span class="ic-chip"><svg class="ic" aria-hidden="true"><use href="#i-users"/></svg></span><span class="feat">חיבור של יותר ממשתמש Google אחד<small>וכל אחד יכול לפתוח כמה אירועים שרק ירצה. לתחמנים שבינכם, אפשר גם להפוך את זה לעסק ולמכור גישה למשתמשים נוספים 🤑</small></span></div></th><td class="c-free"><span class="x" role="img" aria-label="לא כלול"></span></td><td><span class="v" role="img" aria-label="כלול"></span></td></tr>
             </tbody>
 
             <tbody data-reveal>
@@ -324,11 +342,6 @@
               <tr class="cat"><th colspan="3" scope="rowgroup"><span class="cat-label ph-slap" style="--r:-1deg"><svg class="ic" aria-hidden="true"><use href="#i-userplus"/></svg>מנהלים ביחד</span></th></tr>
               <tr><th scope="row"><div class="rh"><span class="ic-chip"><svg class="ic" aria-hidden="true"><use href="#i-userplus"/></svg></span><span class="feat">שותפים לניהול האירוע</span></div></th><td class="c-free"><span class="v" role="img" aria-label="כלול"></span></td><td><span class="v" role="img" aria-label="כלול"></span></td></tr>
               <tr><th scope="row"><div class="rh"><span class="ic-chip"><svg class="ic" aria-hidden="true"><use href="#i-key"/></svg></span><span class="feat">סיסמת שותף לעמוד האורחים</span></div></th><td class="c-free"><span class="v" role="img" aria-label="כלול"></span></td><td><span class="v" role="img" aria-label="כלול"></span></td></tr>
-            </tbody>
-
-            <tbody data-reveal class="only-full">
-              <tr class="cat"><th colspan="3" scope="rowgroup"><span class="cat-label ph-slap" style="--r:1.5deg"><svg class="ic" aria-hidden="true"><use href="#i-crown"/></svg>רק במסלול המלא</span></th></tr>
-              <tr><th scope="row"><div class="rh"><span class="ic-chip"><svg class="ic" aria-hidden="true"><use href="#i-users"/></svg></span><span class="feat">חיבור של יותר ממשתמש Google אחד<small>וכל אחד יכול לפתוח כמה אירועים שרק ירצה</small></span></div></th><td class="c-free"><span class="x" role="img" aria-label="לא כלול"></span></td><td><span class="v" role="img" aria-label="כלול"></span></td></tr>
             </tbody>
           </table>
         </div>
