@@ -515,6 +515,78 @@ const Render = (() => {
     };
   }
 
+  /* ---------- shared overlay behaviour ----------
+   * Every dialog here is role="dialog" aria-modal="true", but aria-modal alone
+   * does not stop Tab from walking out into the page behind. Two things fix it:
+   *  - while any overlay is open the page regions are `inert` (no focus, no
+   *    clicks, hidden from assistive tech), synced from the overlays' own
+   *    `hidden` attribute so no open/close path has to remember to do it;
+   *  - Tab / Shift+Tab wrap inside the open dialog. */
+  const OVERLAY_SELECTOR = '#download-warning-modal, #amount-modal, #qr-modal, #shot-lightbox';
+  const PAGE_REGIONS = '.site-header, main, .site-footer, .nav-mobile';
+
+  function openOverlay() {
+    return [...document.querySelectorAll(OVERLAY_SELECTOR)].find((m) => !m.hidden) || null;
+  }
+
+  function syncPageInert() {
+    const open = !!openOverlay();
+    document.querySelectorAll(PAGE_REGIONS).forEach((el) => { el.inert = open; });
+  }
+
+  // An inert element cannot take focus, so a close path that hands focus back to
+  // its trigger has to lift the inert state first; the observer would only do it
+  // a microtask after `hidden` is set, which is too late for the focus() call.
+  function restoreFocus(el) {
+    document.querySelectorAll(PAGE_REGIONS).forEach((r) => { r.inert = false; });
+    el?.focus?.();
+  }
+
+  new MutationObserver(syncPageInert).observe(document.body, {
+    attributes: true, attributeFilter: ['hidden'], subtree: true,
+  });
+
+  function dialogFocusables(modal) {
+    const panel = modal.querySelector('[role="dialog"]') || modal;
+    return [...panel.querySelectorAll('button, a[href], input, textarea, select, [tabindex]')]
+      .filter((el) => el.tabIndex >= 0 && !el.disabled && !el.closest('[hidden]')
+        && getComputedStyle(el).visibility !== 'hidden' && el.getClientRects().length);
+  }
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key !== 'Tab') return;
+    const modal = openOverlay();
+    if (!modal) return;
+    const items = dialogFocusables(modal);
+    if (!items.length) { event.preventDefault(); return; }
+    const first = items[0];
+    const last = items[items.length - 1];
+    const active = document.activeElement;
+    if (!modal.contains(active)) {
+      event.preventDefault();
+      first.focus();
+    } else if (event.shiftKey && active === first) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && active === last) {
+      event.preventDefault();
+      first.focus();
+    }
+  });
+
+  let downloadTrigger = null;
+
+  function closeDownloadWarning() {
+    const modal = document.getElementById('download-warning-modal');
+    if (!modal || modal.hidden) return false;
+    // Focus first, hide second - same reason as closeAmountModal.
+    restoreFocus(downloadTrigger);
+    modal.hidden = true;
+    modal.dataset.pendingUrl = '';
+    downloadTrigger = null;
+    return true;
+  }
+
   function ensureDownloadWarningModal() {
     if (document.getElementById('download-warning-modal')) return;
 
@@ -536,17 +608,11 @@ const Render = (() => {
     const closeButtons = modal.querySelectorAll('[data-close-download-modal]');
     const confirm = modal.querySelector('[data-confirm-download]');
 
-    closeButtons.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        modal.hidden = true;
-        modal.dataset.pendingUrl = '';
-      });
-    });
+    closeButtons.forEach((btn) => btn.addEventListener('click', closeDownloadWarning));
 
     confirm?.addEventListener('click', () => {
       const url = modal.dataset.pendingUrl || '';
-      modal.hidden = true;
-      modal.dataset.pendingUrl = '';
+      closeDownloadWarning();
       if (!url) return;
 
       const link = document.createElement('a');
@@ -558,7 +624,7 @@ const Render = (() => {
     });
   }
 
-  function openDownloadWarning(url) {
+  function openDownloadWarning(url, trigger) {
     ensureDownloadWarningModal();
     const modal = document.getElementById('download-warning-modal');
     const title = document.getElementById('download-warning-title');
@@ -580,7 +646,9 @@ const Render = (() => {
     }
 
     modal.dataset.pendingUrl = isWindows ? url : '';
+    downloadTrigger = trigger || document.activeElement;
     modal.hidden = false;
+    modal.querySelector('.download-warning-close')?.focus();
   }
 
   /* ---------- the support amount picker ----------
@@ -614,7 +682,7 @@ const Render = (() => {
     // Focus first, hide second: hiding the panel while the focus is still
     // inside it makes the browser reset focus to <body>, and that fixup lands
     // after our own focus() call and undoes it.
-    amountState?.trigger?.focus?.();
+    restoreFocus(amountState?.trigger);
     modal.hidden = true;
     amountState = null;
   }
@@ -637,7 +705,8 @@ const Render = (() => {
             <label for="amount-custom-input" id="amount-custom-label"></label>
             <div class="amount-input-wrap">
               <input id="amount-custom-input" type="number" inputmode="numeric"
-                     min="${AMOUNT_MIN}" max="${AMOUNT_MAX}" step="1" dir="ltr">
+                     min="${AMOUNT_MIN}" max="${AMOUNT_MAX}" step="1" dir="ltr"
+                     aria-describedby="amount-error">
               <span class="amount-input-symbol" id="amount-symbol" aria-hidden="true"></span>
             </div>
             <span class="field-error" id="amount-error"></span>
@@ -801,7 +870,7 @@ const Render = (() => {
     const modal = document.getElementById('qr-modal');
     if (!modal || modal.hidden) return false;
     // Focus first, hide second - same reason as closeAmountModal.
-    qrModalTrigger?.focus?.();
+    restoreFocus(qrModalTrigger);
     modal.hidden = true;
     qrModalTrigger = null;
     return true;
@@ -866,11 +935,7 @@ const Render = (() => {
     // The screenshot lightbox opens on top of everything, so it goes first and
     // swallows the key rather than closing two overlays at once.
     if (closeShotLightbox()) return;
-    const download = document.getElementById('download-warning-modal');
-    if (download && !download.hidden) {
-      download.hidden = true;
-      download.dataset.pendingUrl = '';
-    }
+    if (closeDownloadWarning()) return;
     if (closeQrModal()) return;
     closeAmountModal();
   });
@@ -1084,6 +1149,8 @@ const Render = (() => {
   function closeShotLightbox() {
     const modal = document.getElementById('shot-lightbox');
     if (!modal || modal.hidden) return false;
+    // Focus first, hide second - same reason as closeAmountModal.
+    restoreFocus(shotState?.trigger);
     modal.hidden = true;
     modal.classList.remove('is-bare');
     // Drop the big image so a second open re-decodes rather than holding it.
@@ -1179,7 +1246,7 @@ const Render = (() => {
     ensureShotLightbox();
     const modal = document.getElementById('shot-lightbox');
     if (!modal) return;
-    shotState = { items, index, onClose };
+    shotState = { items, index, onClose, trigger: document.activeElement };
     paintShotLightbox();
     // Every open starts with the controls showing - stripping them is a choice
     // you make on the picture in front of you, not a mode you get stuck in.
@@ -1251,7 +1318,7 @@ const Render = (() => {
     pane.querySelectorAll('[data-download-url]').forEach((link) => {
       link.addEventListener('click', (event) => {
         event.preventDefault();
-        openDownloadWarning(link.dataset.downloadUrl || '');
+        openDownloadWarning(link.dataset.downloadUrl || '', link);
       });
     });
     const scrollTrigger = pane.querySelector('[data-scroll-to-personal]');
@@ -1421,14 +1488,14 @@ const Render = (() => {
                 <div class="field">
                   <label for="cf-name">${esc(f.name.label)}</label>
                   <input id="cf-name" name="name" type="text" autocomplete="name"
-                         placeholder="${esc(f.name.placeholder)}" required>
-                  <span class="field-error" data-error-for="name"></span>
+                         placeholder="${esc(f.name.placeholder)}" required aria-describedby="cf-name-error">
+                  <span class="field-error" id="cf-name-error" data-error-for="name"></span>
                 </div>
                 <div class="field">
                   <label for="cf-email">${esc(f.email.label)}</label>
                   <input id="cf-email" name="email" type="email" autocomplete="email"
-                         placeholder="${esc(f.email.placeholder)}" required>
-                  <span class="field-error" data-error-for="email"></span>
+                         placeholder="${esc(f.email.placeholder)}" required aria-describedby="cf-email-error">
+                  <span class="field-error" id="cf-email-error" data-error-for="email"></span>
                 </div>
               </div>
 
@@ -1436,16 +1503,17 @@ const Render = (() => {
                 <label for="cf-phone">${esc(f.phone.label)}
                   <span class="optional-tag">(לא חובה)</span></label>
                 <input id="cf-phone" name="phone" type="tel" autocomplete="tel"
-                       placeholder="${esc(f.phone.placeholder)}">
-                <span class="field-error" data-error-for="phone"></span>
+                       placeholder="${esc(f.phone.placeholder)}" aria-describedby="cf-phone-error">
+                <span class="field-error" id="cf-phone-error" data-error-for="phone"></span>
               </div>
 
               <div class="field">
                 <label for="cf-message">${esc(f.message.label)}</label>
                 <textarea id="cf-message" name="message" rows="6"
-                          placeholder="${esc(f.message.placeholder)}" required></textarea>
-                <span class="field-error" data-error-for="message"></span>
-                ${f.filesNote && has(m.email) ? `<small class="field-note">${
+                          placeholder="${esc(f.message.placeholder)}" required
+                          aria-describedby="cf-message-error${f.filesNote && has(m.email) ? ' cf-message-note' : ''}"></textarea>
+                <span class="field-error" id="cf-message-error" data-error-for="message"></span>
+                ${f.filesNote && has(m.email) ? `<small class="field-note" id="cf-message-note">${
                   esc(f.filesNote).replace('{email}',
                     `<a href="mailto:${esc(m.email)}" class="ltr">${esc(m.email)}</a>`)}</small>` : ''}
               </div>

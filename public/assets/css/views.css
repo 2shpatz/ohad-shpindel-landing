@@ -583,7 +583,7 @@
 .photo-next {
   display: grid;
   place-items: center;
-  width: 42px; height: 42px;
+  width: 44px; height: 44px;
   border-radius: var(--radius-pill);
   border: 1px solid var(--border-strong);
   background: var(--sheen);
@@ -966,8 +966,8 @@
 
 .carousel-button {
   display: inline-grid;
-  width: 38px;
-  height: 38px;
+  width: 44px;
+  height: 44px;
   place-items: center;
   padding: 0;
   border: 1px solid var(--border-subtle);
@@ -1142,11 +1142,12 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 9px;
+  gap: 14px;
   margin-block-start: 4px;
 }
 
 .shot-dot {
+  position: relative;
   width: 9px;
   height: 9px;
   padding: 0;
@@ -1155,6 +1156,14 @@
   background: var(--sheen-strong);
   cursor: pointer;
   transition: background var(--dur-fast), width var(--dur-fast);
+}
+
+/* The dot is drawn 9px but the tap target is ~23x45: an invisible hit area
+   around it, so the visual rhythm stays and a thumb can still land on it. */
+.shot-dot::after {
+  content: '';
+  position: absolute;
+  inset: -18px -7px;
 }
 
 .shot-dot:hover { background: var(--accent-secondary); }
@@ -2039,10 +2048,10 @@
 
 .download-warning-close {
   position: absolute;
-  top: 14px;
-  left: 14px;
-  width: 38px;
-  height: 38px;
+  inset-block-start: 12px;
+  inset-inline-end: 12px;
+  width: 44px;
+  height: 44px;
   border: 0;
   border-radius: 50%;
   background: rgba(255, 255, 255, 0.14);
@@ -2273,10 +2282,10 @@
 
 .amount-close {
   position: absolute;
-  top: 12px;
-  left: 12px;
-  width: 34px;
-  height: 34px;
+  inset-block-start: 10px;
+  inset-inline-end: 10px;
+  width: 44px;
+  height: 44px;
   border: 0;
   border-radius: 50%;
   background: rgba(255, 255, 255, 0.14);
@@ -2290,7 +2299,7 @@
   display: flex;
   align-items: center;
   gap: 11px;
-  padding-inline-end: 44px;
+  padding-inline-end: 54px;
   margin-block-end: 8px;
 }
 
@@ -2835,8 +2844,8 @@
     position: absolute;
     inset-block-start: 50%;
     translate: 0 -50%;
-    width: 34px;
-    height: 34px;
+    width: 44px;
+    height: 44px;
     background: rgba(33, 5, 53, 0.72);
     border-color: var(--border-strong);
   }
@@ -2870,7 +2879,7 @@
     padding: 30px 14px 18px;
   }
 
-  .shot-lightbox-close { width: 40px; height: 40px; font-size: 1.5rem; }
+  .shot-lightbox-close { font-size: 1.5rem; }
   .shot-lightbox-caption { font-size: var(--fs-xs); }
 
   /* ---- Boxes: padding only, so the 2× heading ratio survives ---- */
