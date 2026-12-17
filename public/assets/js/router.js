@@ -202,6 +202,7 @@
     Contact.init();
     Photos.init();
     Arcade.init();
+    Lightning.init();
     initClicks();
     initKeyboard();
 

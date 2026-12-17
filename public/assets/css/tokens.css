@@ -149,6 +149,9 @@
   --header-height: 68px;
   --mobile-nav-height: 64px;
 
+  /* ---- Brand wordmark face (see @font-face in base.css) ---- */
+  --font-brand: 'Orbitron', 'Tel Aviv Eclectic', system-ui, sans-serif;
+
   /* ---- Type scale (fluid) ----
    * Deliberately large: body sits at ~1.25rem (20-22px) rather than the usual
    * 16-17px, per an explicit request to make the text much bigger. The scale

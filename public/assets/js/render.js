@@ -248,6 +248,10 @@ const Render = (() => {
     whatsapp: '<path fill="currentColor" stroke="none" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>',
     linkedin: '<path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/>',
     github: '<path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.9a3.4 3.4 0 0 0-1-2.6c3.1-.3 6.4-1.5 6.4-7A5.4 5.4 0 0 0 20 4.8 5 5 0 0 0 19.9 1S18.7.6 16 2.5a13.4 13.4 0 0 0-7 0C6.3.6 5.1 1 5.1 1A5 5 0 0 0 5 4.8a5.4 5.4 0 0 0-1.4 3.8c0 5.4 3.3 6.6 6.4 7A3.4 3.4 0 0 0 9 18.1V22"/>',
+    // The two hero buttons have their own glyphs. `mail` and `grid` stay as they
+    // were because the tab bar and the contact rows share them.
+    chat: '<path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/><path d="M8 12h.01M12 12h.01M16 12h.01"/>',
+    rocket: '<path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/>',
     instagram: '<rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/>',
     // The arcade layer's joystick, same path as arcade.js's ICON.joy - copy that
     // points at that button shows the glyph that is actually on it. If one is
@@ -284,7 +288,7 @@ const Render = (() => {
       mark.classList.remove('has-logo');
       mark.textContent = m.initials || '';
     }
-    document.getElementById('brand-name').textContent = C.meta.name || '';
+    document.getElementById('brand-name').textContent = C.meta.brand || C.meta.name || '';
     // Same treatment as paragraph copy, so a \n in the footer line is a line
     // break and [text](url) is a link. Escaped first, so nothing else gets in.
     document.getElementById('footer-text').innerHTML = rich(C.footer?.text || '');
@@ -386,18 +390,21 @@ const Render = (() => {
 
     const html = `
       <div class="container">
+        <header class="hero-title reveal">
+          <h1><span class="gradient-text">${esc(m.brand || m.name)}</span></h1>
+          ${m.brand ? `<p class="hero-subtitle"><span class="gradient-text">${esc(m.name)}</span></p>` : ''}
+        </header>
         <div class="hero">
           <div class="hero-copy reveal">
             <p class="hero-greeting">${rich(a.greeting)}</p>
-            <h1><span class="gradient-text">${esc(m.name)}</span></h1>
             ${rotator}
             <p class="hero-tagline">${rich(m.tagline)}</p>
             <div class="hero-actions">
               <a class="btn btn-primary magnetic" href="#contact">
-                ${icon('mail')}<span>דברו איתי!</span>
+                ${icon('chat', 'hero-btn-icon')}<span>דברו איתי!</span>
               </a>
               <a class="btn btn-ghost magnetic" href="#projects">
-                ${icon('grid')}<span>מה בניתי</span>
+                ${icon('rocket', 'hero-btn-icon')}<span>מה בניתי</span>
               </a>
             </div>
           </div>

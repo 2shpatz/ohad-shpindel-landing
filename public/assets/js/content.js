@@ -21,6 +21,9 @@ const SITE_CONTENT = {
   /* ---------- Identity & contact details ---------- */
   meta: {
     name: 'אוהד שפינדל',
+    // The wordmark shown in the header and as the hero title (set in Orbitron
+    // 900). `name` is still used for the footer, alt text and the page title.
+    brand: 'ShpatzAppZ',
     // Short line under your name in the hero. Keep it punchy.
     tagline: 'בעיקר פה בשביל לעשות לכם את החיים פשוטים יותר.',
     // Rotating words in the hero, shown as: "<prefix> <word>".

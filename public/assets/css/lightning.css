@@ -1,0 +1,167 @@
+/* ==================== LIGHTNING TITLE ====================
+ * Styles for lightning.js. Without the script the title is ordinary gradient
+ * text: everything that hides or animates a letter hangs off `.is-armed` or
+ * `.zap-l`, classes only the script adds.
+ * ========================================================= */
+
+.hero-title {
+  position: relative;
+  isolation: isolate; /* keeps the halo (z-index -1) behind the title, above the page */
+  /* The halo and the bolt canvas reach past the box; on a phone that is past the
+     screen edge. Clip the sideways overhang only - the glow must stay free above
+     and below. */
+  overflow-x: clip;
+}
+
+/* ---- the letters ---- */
+
+.zap-l {
+  display: inline-block;
+  color: var(--c);
+}
+
+/* Armed: every letter waits in the dark until a bolt reaches it. */
+.hero-title.is-armed .zap-l:not(.on) { opacity: 0; }
+
+/* The strike: blown out white and oversized, then it cools into its colour. */
+.zap-l.on {
+  animation: zap-strike 640ms ease-out both;
+}
+
+/* After the intro the letters stay live. Each buzzes on its own clock - a rare
+   double flicker - so the word never pulses in unison. */
+.zap-l.live {
+  animation: zap-buzz var(--bz) steps(1, end) var(--dl) infinite;
+}
+
+/* When an arc jumps off a letter, that letter pops. */
+.zap-l.live.zap {
+  animation:
+    zap-pop 300ms ease-out,
+    zap-buzz var(--bz) steps(1, end) var(--dl) infinite;
+}
+
+@keyframes zap-strike {
+  0% {
+    opacity: 0;
+    transform: scale(1.7);
+    filter: brightness(4.5);
+    text-shadow: 0 0 0.5em #fff, 0 0 0.18em #fff;
+  }
+  16% { opacity: 1; }
+  38% { transform: scale(1.12); filter: brightness(2.2); }
+  100% {
+    opacity: 1;
+    transform: none;
+    filter: none;
+    text-shadow: 0 0 0 transparent;
+  }
+}
+
+@keyframes zap-buzz {
+  0%, 100% { filter: none; }
+  91% { filter: brightness(1.45) drop-shadow(0 0 0.1em #fff); }
+  93% { filter: none; }
+  95% { filter: brightness(1.9) drop-shadow(0 0 0.16em #fff); }
+  96.5% { filter: none; }
+}
+
+@keyframes zap-pop {
+  0% { transform: scale(1.16); filter: brightness(2.4) drop-shadow(0 0 0.25em #fff); }
+  100% { transform: none; filter: none; }
+}
+
+/* ---- the bolts ---- */
+
+/* Reaches past the title box so a bolt's glow is not cut off at its edge. */
+.zap-canvas {
+  position: absolute;
+  inset-block: -50px;
+  inset-inline: -30px;
+  width: calc(100% + 60px);
+  height: calc(100% + 100px);
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* Thunder: one soft wash over the page. A single low-alpha pulse (never a double
+   flash) and the script spaces them over a second apart. */
+.zap-flash {
+  position: fixed;
+  inset: 0;
+  z-index: 150;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    ellipse at 50% 24%,
+    rgba(245, 213, 224, 0.9),
+    rgba(200, 116, 178, 0.4) 42%,
+    transparent 78%
+  );
+}
+
+.zap-flash.go { animation: zap-flash 520ms ease-out; }
+
+@keyframes zap-flash {
+  0% { opacity: 0; }
+  10% { opacity: var(--zap-flash, 0.14); }
+  100% { opacity: 0; }
+}
+
+.hero-title.is-shaking { animation: zap-shake 360ms linear; }
+
+@keyframes zap-shake {
+  0% { translate: 0 0; }
+  15% { translate: -3px 1px; }
+  30% { translate: 3px -1px; }
+  45% { translate: -2px 0; }
+  60% { translate: 2px 1px; }
+  80% { translate: -1px 0; }
+  100% { translate: 0 0; }
+}
+
+/* ---- the glow, once the storm has passed ---- */
+
+.hero-title::before {
+  content: '';
+  position: absolute;
+  inset-block: -34%;
+  inset-inline: -10%;
+  z-index: -1;
+  pointer-events: none;
+  /* closest-side: the gradient reaches full transparency exactly at the box
+     edge. The default (farthest-corner) leaves colour on the edges, and the glow
+     shows up as a lit rectangle. */
+  background: radial-gradient(
+    ellipse closest-side at center,
+    rgba(214, 145, 192, 0.46) 0%,
+    rgba(123, 51, 125, 0.26) 48%,
+    transparent 100%
+  );
+  opacity: 0;
+  transition: opacity 1.6s ease;
+}
+
+.hero-title.is-done::before {
+  opacity: 1;
+  animation: zap-halo 4.8s ease-in-out infinite alternate;
+}
+
+.hero-title.is-done h1 {
+  filter:
+    drop-shadow(0 0 12px rgba(214, 145, 192, 0.6))
+    drop-shadow(0 0 36px rgba(200, 116, 178, 0.42));
+  transition: filter 1.4s ease;
+}
+
+/* Opacity only: animating transform on a layer this large left a visible tile edge. */
+@keyframes zap-halo {
+  from { opacity: 0.68; }
+  to { opacity: 1; }
+}
+
+/* Reduced motion: the glow stays (it is a still image), nothing moves. */
+@media (prefers-reduced-motion: reduce) {
+  .hero-title.is-done::before { opacity: 1; animation: none; transition: none; }
+  .hero-title.is-done h1 { transition: none; }
+}

@@ -38,6 +38,15 @@
   flex-shrink: 0;
 }
 
+/* The wordmark: Orbitron is wide and caps-heavy, so it runs smaller and a touch
+   tracked-out compared with the Hebrew it replaced. */
+.brand-text {
+  font-family: var(--font-brand);
+  font-weight: 900;
+  font-size: 1.1rem;
+  letter-spacing: 0.04em;
+}
+
 .brand-mark {
   width: 34px;
   height: 34px;
