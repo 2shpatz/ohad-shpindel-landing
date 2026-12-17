@@ -72,6 +72,13 @@
 
     // Projects has a nested detail route.
     if (route === 'projects') {
+      // An old or hand-typed #projects/<id> for a project that has its own
+      // page goes to that page instead of an empty detail view.
+      const own = param && SITE_CONTENT.projects.find((p) => p.id === param && p.href);
+      if (own) {
+        location.replace(own.href);
+        return;
+      }
       if (param && Render.projectDetail(param)) {
         // Detail rendered.
       } else {
@@ -182,7 +189,7 @@
         return;
       }
       const card = e.target.closest('[data-project]');
-      if (card) location.hash = `#projects/${card.dataset.project}`;
+      if (card) openProject(card);
     });
 
     // Project cards act as links; make them keyboard-operable.
@@ -190,8 +197,15 @@
       const card = e.target.closest('[data-project]');
       if (!card || (e.key !== 'Enter' && e.key !== ' ')) return;
       e.preventDefault();
-      location.hash = `#projects/${card.dataset.project}`;
+      openProject(card);
     });
+  }
+
+  // A project with its own page (`href` in content.js) leaves the SPA;
+  // the rest open their detail view.
+  function openProject(card) {
+    if (card.dataset.href) location.href = card.dataset.href;
+    else location.hash = `#projects/${card.dataset.project}`;
   }
 
   /* ---------- boot ---------- */

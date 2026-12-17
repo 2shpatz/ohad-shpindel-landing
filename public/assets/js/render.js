@@ -458,7 +458,7 @@ const Render = (() => {
     const cards = list.length ? `
       <div class="project-grid">
         ${list.map((p) => `
-          <article class="card project-card tilt reveal" data-project="${esc(p.id)}"
+          <article class="card project-card tilt reveal" data-project="${esc(p.id)}"${has(p.href) ? ` data-href="${esc(p.href)}"` : ''}
                    role="link" tabindex="0" aria-label="${esc(oneLine(p.title))}">
             <div class="project-thumb${p.imageFit === 'contain' ? ' is-logo' : ''}"${p.imageBg ? ` style="background:${esc(p.imageBg)}"` : ''}>
               ${has(p.image)

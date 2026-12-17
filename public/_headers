@@ -38,6 +38,17 @@
 /privacy-policy.html
   Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; form-action 'none'; frame-ancestors 'none'; base-uri 'self'
 
+# The "אירוע פרוע" page: standalone like the privacy policy, and the same
+# Cloudflare 308 from .html to the extensionless path, so both are listed.
+# Fonts and images are self-hosted; the share button needs no connect-src.
+/events-app
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; form-action 'none'; frame-ancestors 'none'; base-uri 'self'
+  Cache-Control: public, max-age=0, must-revalidate
+
+/events-app.html
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; form-action 'none'; frame-ancestors 'none'; base-uri 'self'
+  Cache-Control: public, max-age=0, must-revalidate
+
 # robots.txt / sitemap.xml must not be cached long - they carry the domain.
 /robots.txt
   Cache-Control: public, max-age=3600

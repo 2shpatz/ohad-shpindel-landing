@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>אירוע פרוע · הבית של כל האירועים שלכם | אוהד שפינדל</title>
+  <meta name="description" content="אירוע פרוע: אתר אירועים פרטי משלכם, בחינם. עמוד אורחים מעוצב, אלבומי תמונות משותפים עם האורחים, אישורי הגעה, סידור הושבה וכל ניהול האירוע במקום אחד.">
+  <meta name="theme-color" content="#3b1d5e">
+  <link rel="canonical" href="https://ohad-shpindel.shpatzappz.link/events-app">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="he_IL">
+  <meta property="og:site_name" content="אוהד שפינדל">
+  <meta property="og:title" content="אירוע פרוע · הבית של כל האירועים שלכם">
+  <meta property="og:description" content="אתר אירועים פרטי משלכם, בחינם: עמוד אורחים, אלבומים משותפים, אישורי הגעה, הושבה וכל ניהול האירוע.">
+  <meta property="og:url" content="https://ohad-shpindel.shpatzappz.link/events-app">
+  <meta property="og:image" content="https://ohad-shpindel.shpatzappz.link/assets/img/events-app/og-logo.jpg">
+  <meta property="og:image:width" content="512">
+  <meta property="og:image:height" content="512">
+  <meta name="twitter:card" content="summary">
+
+  <link rel="preload" href="/assets/fonts/rubik-moonrocks-wordmark.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/gveret-levin-hebrew.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/heebo-hebrew.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/events-app.css">
+  <script src="/assets/js/events-app.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">דילוג לתוכן</a>
+
+<!-- ============ Shared SVG: paper filters + icon sprite (Lucide-style, stroke) ============
+     Not display:none on purpose: filters inside a display:none SVG do not render. -->
+<svg class="svg-defs" aria-hidden="true" focusable="false" width="0" height="0">
+  <defs>
+    <!-- torn edge: the outline is nudged by noise; then a short purple-tinted shadow -->
+    <filter id="ph-torn" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="3" seed="4" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="14" xChannelSelector="R" yChannelSelector="G" result="d"/>
+      <feDropShadow dx="3" dy="5" stdDeviation="5" flood-color="#3b1d5e" flood-opacity="0.16"/>
+    </filter>
+    <filter id="ph-scrap" x="-20%" y="-20%" width="140%" height="140%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.22" numOctaves="2" seed="2" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="4" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </defs>
+
+  <!-- paper arrow, rising from bottom-left to top-right (the app's ARROW_SHAFT / ARROW_HEAD); colour = currentColor -->
+  <symbol id="arrow-up" viewBox="0 0 100 120">
+    <path d="M20 112 C 14 76, 66 78, 74 26" fill="none" stroke="#fffaf2" stroke-width="19" stroke-linecap="round"/>
+    <path d="M76.7 6 L 89 24 L 61 21 Z" fill="#fffaf2" stroke="#fffaf2" stroke-width="9" stroke-linejoin="round"/>
+    <path d="M20 112 C 14 76, 66 78, 74 26" fill="none" stroke="currentColor" stroke-width="11" stroke-linecap="round"/>
+    <path d="M76.7 6 L 89 24 L 61 21 Z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+  </symbol>
+  <!-- paper arrow, a gentle S straight down (DOWN_SHAFT / DOWN_HEAD) -->
+  <symbol id="arrow-down" viewBox="0 0 100 120">
+    <path d="M50 8 C 37 32, 63 52, 50 82" fill="none" stroke="#fffaf2" stroke-width="19" stroke-linecap="round"/>
+    <path d="M33 78 L 50 108 L 67 78 Z" fill="#fffaf2" stroke="#fffaf2" stroke-width="9" stroke-linejoin="round"/>
+    <path d="M50 8 C 37 32, 63 52, 50 82" fill="none" stroke="currentColor" stroke-width="11" stroke-linecap="round"/>
+    <path d="M33 78 L 50 108 L 67 78 Z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+  </symbol>
+  <!-- the hand-cut starburst (the app's BURST, 17 uneven spikes); fill = --burst -->
+  <symbol id="burst" viewBox="0 0 300 120" preserveAspectRatio="none">
+    <path d="M308.3 60.0 L 256.4 66.1 L 283.0 81.8 L 235.8 80.1 L 236.3 95.5 L 212.8 95.7 L 217.9 112.3 L 179.1 95.8 L 157.7 121.2 L 132.8 97.0 L 114.3 113.3 L 92.9 94.9 L 66.1 101.3 L 73.4 88.8 L 26.5 87.2 L 41.6 75.3 L 27.6 75.8 L 36.2 62.8 L 6.3 45.3 L 52.3 41.1 L 39.8 32.8 L 81.7 33.4 L 46.0 15.1 L 102.8 24.0 L 113.6 1.4 L 149.0 19.1 L 166.6 11.2 L 175.7 21.2 L 223.4 6.0 L 222.4 27.1 L 240.7 24.7 L 236.9 40.0 L 274.0 37.6 L 256.8 50.6 Z" fill="#fffaf2" stroke="#fffaf2" stroke-width="9" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+    <path class="burst-fill" d="M308.3 60.0 L 256.4 66.1 L 283.0 81.8 L 235.8 80.1 L 236.3 95.5 L 212.8 95.7 L 217.9 112.3 L 179.1 95.8 L 157.7 121.2 L 132.8 97.0 L 114.3 113.3 L 92.9 94.9 L 66.1 101.3 L 73.4 88.8 L 26.5 87.2 L 41.6 75.3 L 27.6 75.8 L 36.2 62.8 L 6.3 45.3 L 52.3 41.1 L 39.8 32.8 L 81.7 33.4 L 46.0 15.1 L 102.8 24.0 L 113.6 1.4 L 149.0 19.1 L 166.6 11.2 L 175.7 21.2 L 223.4 6.0 L 222.4 27.1 L 240.7 24.7 L 236.9 40.0 L 274.0 37.6 L 256.8 50.6 Z"/>
+  </symbol>
+  <symbol id="star" viewBox="0 0 24 24"><path d="M12 1C13 8 16 11 23 12C16 13 13 16 12 23C11 16 8 13 1 12C8 11 11 8 12 1Z"/></symbol>
+
+  <!-- icons -->
+  <symbol id="i-party" viewBox="0 0 24 24"><path d="M5.8 11.3 2 22l10.7-3.79"/><path d="M4 3h.01"/><path d="M22 8h.01"/><path d="M15 2h.01"/><path d="M22 20h.01"/><path d="m22 2-2.24.75a2.9 2.9 0 0 0-1.96 3.12c.1.86-.57 1.63-1.45 1.63h-.38c-.86 0-1.6.6-1.76 1.44L14 10"/><path d="m22 13-.82-.33c-.86-.34-1.82.2-1.98 1.11-.11.7-.72 1.22-1.43 1.22H17"/><path d="m11 2 .33.82c.34.86-.2 1.82-1.11 1.98C9.52 4.9 9 5.52 9 6.23V7"/><path d="M11 13c1.93 1.93 2.83 4.17 2 5-.83.83-3.07-.07-5-2-1.93-1.93-2.83-4.17-2-5 .83-.83 3.07.07 5 2Z"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></symbol>
+  <symbol id="i-house" viewBox="0 0 24 24"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+  <symbol id="i-infinity" viewBox="0 0 24 24"><path d="M12 12c-2-2.67-4-4-6-4a4 4 0 1 0 0 8c2 0 4-1.33 6-4Zm0 0c2 2.67 4 4 6 4a4 4 0 0 0 0-8c-2 0-4 1.33-6 4Z"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+  <symbol id="i-layout" viewBox="0 0 24 24"><rect width="18" height="7" x="3" y="3" rx="1"/><rect width="9" height="7" x="3" y="14" rx="1"/><rect width="5" height="7" x="16" y="14" rx="1"/></symbol>
+  <symbol id="i-images" viewBox="0 0 24 24"><path d="M18 22H4a2 2 0 0 1-2-2V6"/><path d="m22 13-1.296-1.296a2.41 2.41 0 0 0-3.408 0L11 18"/><circle cx="12" cy="8" r="2"/><rect width="16" height="16" x="6" y="2" rx="2"/></symbol>
+  <symbol id="i-palette" viewBox="0 0 24 24"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></symbol>
+  <symbol id="i-blocks" viewBox="0 0 24 24"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></symbol>
+  <symbol id="i-image" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></symbol>
+  <symbol id="i-type" viewBox="0 0 24 24"><path d="M4 7V4h16v3"/><path d="M9 20h6"/><path d="M12 4v16"/></symbol>
+  <symbol id="i-music" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></symbol>
+  <symbol id="i-clapper" viewBox="0 0 24 24"><path d="M20.2 6 3 11l-.9-2.4c-.3-1.1.3-2.2 1.3-2.5l13.5-4c1.1-.3 2.2.3 2.5 1.3Z"/><path d="m6.2 5.3 3.1 3.9"/><path d="m12.4 3.4 3.1 4"/><path d="M3 11h18v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></symbol>
+  <symbol id="i-flame" viewBox="0 0 24 24"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+  <symbol id="i-access" viewBox="0 0 24 24"><circle cx="16" cy="4" r="1"/><path d="m18 19 1-7-6 1"/><path d="m5 8 3-3 5.5 3-2.36 3.5"/><path d="M4.24 14.5a5 5 0 0 0 6.88 6"/><path d="M13.76 17.5a5 5 0 0 0-6.88-6"/></symbol>
+  <symbol id="i-qr" viewBox="0 0 24 24"><rect width="5" height="5" x="3" y="3" rx="1"/><rect width="5" height="5" x="16" y="3" rx="1"/><rect width="5" height="5" x="3" y="16" rx="1"/><path d="M21 16h-3a2 2 0 0 0-2 2v3"/><path d="M21 21v.01"/><path d="M12 7v3a2 2 0 0 1-2 2H7"/><path d="M3 12h.01"/><path d="M12 3h.01"/><path d="M12 16v.01"/><path d="M16 12h1"/><path d="M21 12v.01"/><path d="M12 21v-1"/></symbol>
+  <symbol id="i-clipboard" viewBox="0 0 24 24"><rect width="8" height="4" x="8" y="2" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4"/><path d="M12 16h4"/><path d="M8 11h.01"/><path d="M8 16h.01"/></symbol>
+  <symbol id="i-dashboard" viewBox="0 0 24 24"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></symbol>
+  <symbol id="i-message" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-armchair" viewBox="0 0 24 24"><path d="M19 9V6a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v3"/><path d="M3 16a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-5a2 2 0 0 0-4 0v1.5a.5.5 0 0 1-.5.5h-9a.5.5 0 0 1-.5-.5V11a2 2 0 0 0-4 0z"/><path d="M5 18v2"/><path d="M19 18v2"/></symbol>
+  <symbol id="i-utensils" viewBox="0 0 24 24"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></symbol>
+  <symbol id="i-bus" viewBox="0 0 24 24"><path d="M8 6v6"/><path d="M15 6v6"/><path d="M2 12h19.6"/><path d="M18 18h3s.5-1.7.8-2.8c.1-.4.2-.8.2-1.2 0-.4-.1-.8-.2-1.2l-1.4-5C20.1 6.8 19.1 6 18 6H4a2 2 0 0 0-2 2v10h3"/><circle cx="7" cy="18" r="2"/><path d="M9 18h5"/><circle cx="16" cy="18" r="2"/></symbol>
+  <symbol id="i-gift" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5"/></symbol>
+  <symbol id="i-briefcase" viewBox="0 0 24 24"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><rect width="20" height="14" x="2" y="6" rx="2"/></symbol>
+  <symbol id="i-wallet" viewBox="0 0 24 24"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></symbol>
+  <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M21 4h-7"/><path d="M10 4H3"/><path d="M21 12h-9"/><path d="M8 12H3"/><path d="M21 20h-5"/><path d="M12 20H3"/><path d="M14 2v4"/><path d="M8 10v4"/><path d="M16 18v4"/></symbol>
+  <symbol id="i-camera" viewBox="0 0 24 24"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></symbol>
+  <symbol id="i-upload" viewBox="0 0 24 24"><path d="M4 14.9A7 7 0 1 1 15.7 8h1.8a4.5 4.5 0 0 1 2.5 8.2"/><path d="M12 12v9"/><path d="m16 16-4-4-4 4"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></symbol>
+  <symbol id="i-shrink" viewBox="0 0 24 24"><path d="M4 14h6v6"/><path d="M20 10h-6V4"/><path d="m14 10 7-7"/><path d="m3 21 7-7"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-userplus" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6"/><path d="M22 11h-6"/></symbol>
+  <symbol id="i-key" viewBox="0 0 24 24"><path d="m15.5 7.5 2.3 2.3a1 1 0 0 0 1.4 0l2.1-2.1a1 1 0 0 0 0-1.4L19 4"/><path d="m21 2-9.6 9.6"/><circle cx="7.5" cy="15.5" r="5.5"/></symbol>
+  <symbol id="i-crown" viewBox="0 0 24 24"><path d="M11.562 3.266a.5.5 0 0 1 .876 0L15.39 8.87a1 1 0 0 0 1.516.294L21.183 5.5a.5.5 0 0 1 .798.519l-2.834 10.246a1 1 0 0 1-.956.734H5.81a1 1 0 0 1-.957-.734L2.02 6.02a.5.5 0 0 1 .798-.519l4.276 3.664a1 1 0 0 0 1.516-.294z"/><path d="M5 21h14"/></symbol>
+  <symbol id="i-megaphone" viewBox="0 0 24 24"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.59 13.51 6.83 3.98"/><path d="m15.41 6.51-6.82 3.98"/></symbol>
+  <symbol id="i-whatsapp" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></symbol>
+</svg>
+
+<main id="main">
+
+  <!-- ===================================================== 1. HERO
+       A port of the app's home page, part 1 (PaperHero.tsx): logo + wordmark, tagline strip,
+       the starburst button, the demo magazine and handwritten notes with paper arrows. -->
+  <section class="ea-hero" aria-labelledby="hero-title">
+    <div class="backdrop" aria-hidden="true">
+      <svg class="backdrop-sheets" viewBox="0 0 1440 1000" preserveAspectRatio="xMidYMid slice">
+        <g filter="url(#ph-torn)">
+          <path fill="#ece0ee" d="M1460 -20 L 560 -20 C 700 110, 860 70, 1000 190 C 1150 310, 1290 260, 1460 380 Z"/>
+          <path fill="#e2d2e8" d="M1460 -20 L 760 -20 C 880 70, 990 40, 1110 130 C 1240 220, 1330 190, 1460 260 Z"/>
+          <path fill="#f2e0da" d="M-20 1020 L -20 600 C 120 660, 250 630, 400 740 C 540 840, 690 830, 860 1020 Z"/>
+          <path fill="#ebd2cb" d="M-20 1020 L -20 760 C 110 800, 220 790, 330 870 C 430 940, 520 950, 620 1020 Z"/>
+        </g>
+      </svg>
+      <svg class="scrap ph-slap" style="inset-inline-end:6%;top:9%;--r:18deg;--d:.9s;width:30px" viewBox="0 0 40 40"><path fill="#ead9a8" filter="url(#ph-scrap)" d="M36.2 19.0 L 33.5 32.6 L 17.4 33.4 L 3.3 28.0 L 8.3 12.8 L 17.5 4.1 L 27.3 3.8 Z"/></svg>
+      <svg class="scrap ph-slap" style="inset-inline-end:21%;top:4%;--r:-30deg;--d:.98s;width:22px" viewBox="0 0 40 40"><path fill="#e8cfd6" filter="url(#ph-scrap)" d="M34.4 18.9 L 28.2 25.0 L 17.2 29.3 L 11.0 25.9 L 3.9 18.7 L 7.5 15.0 L 18.0 10.2 L 29.0 12.4 Z"/></svg>
+      <svg class="scrap ph-slap" style="inset-inline-end:77%;top:5%;--r:25deg;--d:1.06s;width:26px" viewBox="0 0 40 40"><path fill="#d9c6e4" filter="url(#ph-scrap)" d="M32.6 18.6 L 28.7 26.2 L 24.3 31.6 L 13.0 29.8 L 1.8 22.6 L 7.5 16.8 L 12.5 11.5 L 22.7 11.3 L 30.1 15.6 Z"/></svg>
+      <svg class="scrap ph-slap" style="inset-inline-end:92%;top:27%;--r:-20deg;--d:1.14s;width:18px" viewBox="0 0 40 40"><path fill="#ead9a8" filter="url(#ph-scrap)" d="M35.3 21.6 L 28.9 25.3 L 25.9 34.1 L 14.3 28.2 L 5.4 22.9 L 9.6 15.6 L 12.2 7.9 L 21.9 10.1 L 29.1 13.1 Z"/></svg>
+      <svg class="scrap ph-slap" style="inset-inline-end:3%;top:57%;--r:50deg;--d:.9s;width:24px" viewBox="0 0 40 40"><path fill="#d9c6e4" filter="url(#ph-scrap)" d="M33.6 21.1 L 26.8 28.7 L 16.5 30.5 L 7.3 26.3 L 5.8 11.2 L 14.1 5.1 L 31.7 11.2 Z"/></svg>
+      <svg class="scrap ph-slap" style="inset-inline-end:29%;top:93%;--r:10deg;--d:.98s;width:20px" viewBox="0 0 40 40"><path fill="#e8cfd6" filter="url(#ph-scrap)" d="M36.5 18.4 L 31.6 25.3 L 19.5 29.5 L 10.1 26.0 L 2.8 19.0 L 6.7 11.7 L 21.5 11.1 L 33.6 14.2 Z"/></svg>
+      <svg class="scrap ph-slap" style="inset-inline-end:64%;top:91%;--r:30deg;--d:1.06s;width:28px" viewBox="0 0 40 40"><path fill="#ead9a8" filter="url(#ph-scrap)" d="M32.0 20.2 L 27.4 30.2 L 23.0 33.3 L 9.0 32.6 L 8.4 18.0 L 9.7 7.7 L 17.2 7.3 L 30.1 8.4 Z"/></svg>
+      <svg class="scrap ph-slap" style="inset-inline-end:95%;top:79%;--r:-8deg;--d:1.14s;width:22px" viewBox="0 0 40 40"><path fill="#e8cfd6" filter="url(#ph-scrap)" d="M38.2 19.5 L 31.9 24.2 L 22.8 29.2 L 15.2 26.4 L 6.0 21.4 L 5.4 18.1 L 13.2 14.4 L 23.6 12.5 L 28.0 15.4 Z"/></svg>
+    </div>
+
+    <a class="ea-back ph-lift" href="/#projects">
+      <svg class="ic" aria-hidden="true"><use href="#i-back"/></svg>
+      <span>חזרה לאתר</span>
+    </a>
+
+    <!-- brand: a big logo, the wordmark laid over its bottom edge -->
+    <div class="hero-brand">
+      <img class="hero-logo ph-slap" style="--r:-3deg;--d:.05s" src="/assets/img/events-app/logo-hero.webp" alt="" width="384" height="384" fetchpriority="high">
+      <h1 id="hero-title" class="hero-title">
+        <span class="brand-wordmark">אירוע פרוע<span class="brand-sparkle" aria-hidden="true">אירוע פרוע</span><svg class="brand-star" aria-hidden="true" style="top:-14%;right:-5%;fill:#ffd166;--s:1;--d:0s"><use href="#star"/></svg><svg class="brand-star" aria-hidden="true" style="top:60%;right:-8%;fill:#fffaf2;--s:.5;--d:.5s"><use href="#star"/></svg><svg class="brand-star" aria-hidden="true" style="top:-20%;right:24%;fill:#ffd166;--s:.55;--d:.9s"><use href="#star"/></svg><svg class="brand-star" aria-hidden="true" style="top:78%;right:47%;fill:#fffaf2;--s:.45;--d:.3s"><use href="#star"/></svg><svg class="brand-star" aria-hidden="true" style="top:-10%;right:97%;fill:#fffaf2;--s:.85;--d:.7s"><use href="#star"/></svg><svg class="brand-star" aria-hidden="true" style="top:66%;right:100%;fill:#ffd166;--s:.5;--d:1.1s"><use href="#star"/></svg></span>
+        <span class="sr-only"> - הבית של כל האירועים שלכם</span>
+      </h1>
+    </div>
+
+    <div class="hero-grid">
+      <!-- center: what this is + the main action (first in reading and tab order) -->
+      <div class="hero-center">
+        <div class="ph-slap tagline-wrap" style="--r:1deg;--d:.35s">
+          <span class="ph-tape tape-a" aria-hidden="true"></span>
+          <span class="ph-tape tape-b" aria-hidden="true"></span>
+          <div class="ph-strip">
+            <p class="ph-tagline" aria-hidden="true">הבית של כל האירועים שלכם</p>
+          </div>
+        </div>
+
+        <div class="cta-wrap">
+          <a class="ph-crazy ph-slap burst-btn" style="--r:-7deg;--d:.55s" href="https://eruaparua.shpatzappz.link/" target="_blank" rel="noopener noreferrer" aria-label="לאתר האפליקציה אירוע פרוע (נפתח בחלון חדש)">
+            <svg class="burst-shape" aria-hidden="true" preserveAspectRatio="none"><use href="#burst"/></svg>
+            <svg class="ic burst-icon" aria-hidden="true"><use href="#i-party"/></svg>
+            <span class="ph-torn-label">לאתר האפליקציה</span>
+          </a>
+          <div class="arrow-note note-cta" aria-hidden="true">
+            <span class="ph-note ph-slap" style="--r:-4deg;--d:.8s">מתחילים כאן</span>
+            <span class="ph-slap" style="--d:1s"><svg class="ph-arrow arr-cta" style="color:#7c5cd6"><use href="#arrow-up"/></svg></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- start side: the demo event as a magazine; the note sits underneath, its arrow points up at it -->
+      <div class="hero-mag">
+        <a class="mag-link ph-slap ph-lift" style="--r:-4deg;--d:.2s" href="https://eruaparua.shpatzappz.link/demo" target="_blank" rel="noopener noreferrer" aria-label="הצצה לאירוע לדוגמה: עמוד האורחים של נועה ואיתי (נפתח בחלון חדש)">
+          <div class="ph-float" style="--fd:6s;--fy:-9px;--fr:.8deg">
+            <div class="ph-mag ph-peel">
+              <div class="mag-head">
+                <span class="mag-title">אירוע פרוע</span>
+                <span class="mag-issue">גיליון מיוחד<br>אירוע לדוגמה</span>
+              </div>
+              <img class="mag-img" src="/assets/img/events-app/demo-cover-320.webp" srcset="/assets/img/events-app/demo-cover-320.webp 320w, /assets/img/events-app/demo-cover-640.webp 640w" sizes="(min-width: 1024px) 240px, 224px" alt="" width="320" height="574" decoding="async">
+              <ul class="mag-lines" aria-hidden="true">
+                <li class="ph-coverline" style="--cr:-2deg;background:#ffd166;color:#2a1640">אלבום חי מכל האורחים</li>
+                <li class="ph-coverline" style="--cr:1.5deg;background:#ff5d8f;color:#2a1640">אישורי הגעה</li>
+                <li class="ph-coverline" style="--cr:-1deg;background:#fffaf2;color:#3b1d5e">סידור הושבה</li>
+              </ul>
+            </div>
+          </div>
+        </a>
+        <div class="arrow-note note-mag" aria-hidden="true">
+          <span class="ph-slap" style="--d:1.15s"><svg class="ph-arrow" style="color:#ff5d8f"><use href="#arrow-up"/></svg></span>
+          <span class="ph-note ph-slap" style="--r:-4deg;--d:.95s">הצצה לאירוע לדוגמה</span>
+        </div>
+      </div>
+
+      <!-- end side: the free plan as a round price sticker; note above, arrow down at it -->
+      <div class="hero-free">
+        <div class="arrow-note note-free" aria-hidden="true">
+          <span class="ph-note ph-slap" style="--r:5deg;--d:1.1s">כן, בחינם!</span>
+          <span class="ph-slap" style="--d:1.3s"><svg class="ph-arrow arr-free" style="color:#f4b942"><use href="#arrow-up"/></svg></span>
+        </div>
+        <a class="free-sticker ph-slap ph-lift" style="--r:6deg;--d:.85s" href="#plans" aria-label="המסלול החינמי: לטבלת המסלולים">
+          <span class="ph-float free-inner" style="--fd:7s;--fy:-8px;--fr:-1deg;--fdelay:-2.5s">
+            <span class="free-price" dir="ltr">₪0</span>
+            <span class="free-label">מסלול חינמי<br>ומומלץ</span>
+          </span>
+        </a>
+      </div>
+    </div>
+
+    <button type="button" class="ph-scroll" data-scroll-to="story" aria-label="גללו למטה: שעת סיפור">
+      <span class="ph-note ph-slap" aria-hidden="true" style="--r:-8deg;--d:1.5s">גללו למטה</span>
+      <span class="ph-slap" aria-hidden="true" style="--d:1.7s"><span class="ph-scroll-bob"><svg class="ph-arrow" style="color:#2bb3a3"><use href="#arrow-down"/></svg></span></span>
+    </button>
+  </section>
+
+  <!-- ===================================================== 2. STORY -->
+  <section id="story" class="ea-sec" aria-labelledby="story-title">
+    <div class="corner-sheets" aria-hidden="true">
+      <svg class="sheet sheet-top" viewBox="560 -20 900 420" preserveAspectRatio="xMaxYMin meet"><g filter="url(#ph-torn)"><path fill="#f2e0da" d="M1460 -20 L 560 -20 C 700 110, 860 70, 1000 190 C 1150 310, 1290 260, 1460 380 Z"/></g></svg>
+    </div>
+
+    <div class="sec-head" data-reveal>
+      <h2 id="story-title" class="ea-h2 ph-slap" style="--r:-1.5deg">
+        <span class="ph-tape tape-h" aria-hidden="true"></span>
+        <svg class="ic" aria-hidden="true"><use href="#i-book"/></svg>
+        שעת סיפור
+      </h2>
+    </div>
+
+    <article class="story-sheet" data-reveal>
+      <div class="story-paper ph-slap" style="--r:.6deg">
+        <span class="ph-tape tape-a" aria-hidden="true"></span>
+        <span class="ph-tape tape-b" aria-hidden="true"></span>
+        <div class="story-body">
+          <!-- STORY: כאן הסיפור שלך. אפשר לכתוב כמה פסקאות, כל פסקה בתוך <p>...</p>, ולמחוק את הפסקה עם class="story-placeholder". -->
+          <p class="story-placeholder">כאן יבוא הסיפור שמאחורי אירוע פרוע: איך הכל התחיל, למה בניתי את האתר, ולמה החלטתי שרוב מה שהוא נותן יהיה בחינם.</p>
+        </div>
+      </div>
+    </article>
+
+    <div class="arrow-note note-next" aria-hidden="true" data-reveal>
+      <span class="ph-note ph-slap" style="--r:-6deg">ומה מקבלים?</span>
+      <span class="ph-slap" style="--d:.2s"><span class="ph-scroll-bob"><svg class="ph-arrow" style="color:#ff5d8f"><use href="#arrow-down"/></svg></span></span>
+    </div>
+  </section>
+
+  <!-- ===================================================== 3. PLANS -->
+  <section id="plans" class="ea-sec" aria-labelledby="plans-title">
+    <div class="corner-sheets" aria-hidden="true">
+      <svg class="sheet sheet-top" viewBox="560 -20 900 420" preserveAspectRatio="xMaxYMin meet"><g filter="url(#ph-torn)"><path fill="#ece0ee" d="M1460 -20 L 560 -20 C 700 110, 860 70, 1000 190 C 1150 310, 1290 260, 1460 380 Z"/><path fill="#e2d2e8" d="M1460 -20 L 760 -20 C 880 70, 990 40, 1110 130 C 1240 220, 1330 190, 1460 260 Z"/></g></svg>
+      <svg class="sheet sheet-bottom" viewBox="-20 600 900 420" preserveAspectRatio="xMinYMax meet"><g filter="url(#ph-torn)"><path fill="#f2e0da" d="M-20 1020 L -20 600 C 120 660, 250 630, 400 740 C 540 840, 690 830, 860 1020 Z"/><path fill="#ebd2cb" d="M-20 1020 L -20 760 C 110 800, 220 790, 330 870 C 430 940, 520 950, 620 1020 Z"/></g></svg>
+    </div>
+
+    <div class="sec-head" data-reveal>
+      <h2 id="plans-title" class="ea-h2 ph-slap" style="--r:1deg">
+        <span class="ph-tape tape-h" aria-hidden="true"></span>
+        <svg class="ic" aria-hidden="true"><use href="#i-gift"/></svg>
+        המסלולים
+      </h2>
+      <p class="sec-lead">שני מסלולים. החינמי נותן כמעט הכל, וזה לא טעות.</p>
+    </div>
+
+    <div class="plans-board">
+      <!-- the two plan stickers, on the same column grid as the table below -->
+      <div class="plan-cards" data-reveal>
+        <div class="arrow-note note-plan" aria-hidden="true">
+          <span class="ph-note ph-slap" style="--r:-5deg;--d:.5s">הכל. בחינם.</span>
+          <span class="ph-slap" style="--d:.7s"><svg class="ph-arrow arr-plan" style="color:#2bb3a3"><use href="#arrow-up"/></svg></span>
+        </div>
+        <div class="plan-card is-free ph-slap" style="--r:-3deg;--d:.1s">
+          <span class="pc-badge" aria-hidden="true"><svg class="burst-shape" preserveAspectRatio="none"><use href="#burst"/></svg><span>מומלץ</span></span>
+          <span class="pc-name">חינם</span>
+          <span class="pc-price" dir="ltr">₪0</span>
+          <span class="pc-sub">מסלול חינמי ומומלץ</span>
+        </div>
+        <div class="plan-card is-full ph-slap" style="--r:2.5deg;--d:.25s">
+          <span class="pc-name">מלא</span>
+          <span class="pc-sub">תשלום חד-פעמי</span>
+          <a class="pc-link" href="/#contact">לפרטים</a>
+        </div>
+      </div>
+
+      <div class="plans-sheet">
+        <div class="plans-table-wrap">
+          <div class="free-band" aria-hidden="true"></div>
+          <table class="plans">
+            <caption class="sr-only">מה כלול במסלול החינמי ומה במסלול המלא</caption>
+            <colgroup><col><col class="col-plan"><col class="col-plan"></colgroup>
+            <thead>
+              <tr>
+                <td class="th-corner"></td>
+                <th scope="col" class="th-free"><span class="th-pill">חינם</span></th>
+                <th scope="col" class="th-full"><span class="th-pill">מלא</span></th>
+              </tr>
+            </thead>
+
+            <tbody data-reveal>
+              <tr class="cat"><th colspan="3" scope="rowgroup"><span class="cat-label ph-slap" style="--r:-1deg"><svg class="ic" aria-hidden="true"><use href="#i-house"/></svg>אתר פרטי משלכם</span></th></tr>
+              <tr><th scope="row"><div class="rh"><span class="ic-chip"><svg class="ic" aria-hidden="true"><use href="#i-infinity"/></svg></span><span class="feat">כמה אירועים שתרצו</span></div></th><td class="c-free"><span class="v" role="img" aria-label="כלול"></span></td><td><span class="v" role="img" aria-label="כלול"></span></td></tr>
+              <tr><th scope="row"><div class="rh"><span class="ic-chip"><svg class="ic" aria-hidden="true"><use href="#i-users"/></svg></span><span class="feat">כמה מוזמנים שתרצו</span></div></th><td class="c-free"><span class="v" role="img" aria-label="כלול"></span></td><td><span class="v" role="img" aria-label="כלול"></span></td></tr>
+              <tr><th scope="row"><div class="rh"><span class="ic-chip"><svg class="ic" aria-hidden="true"><use href="#i-layout"/></svg></span><span class="feat">כמה עמודי אורחים שתרצו</span></div></th><td class="c-free"><span class="v" role="img" aria-label="כלול"></span></td><td><span class="v" role="img" aria-label="כלול"></span></td></tr>
+              <tr><th scope="row"><div class="rh"><span class="ic-chip"><svg class="ic" aria-hidden="true"><use href="#i-images"/></svg></span><span class="feat">כמה תמונות ואלבומים שתרצו</span></div></th><td class="c-free"><span class="v" role="img" aria-label="כלול"></span></td><td><span class="v" role="img" aria-label="כלול"></span></td></tr>
+            </tbody>
+
+            <tbody data-reveal>
+              <tr class="cat"><th colspan="3" scope="rowgroup"><span class="cat-label ph-slap" style="--r:1deg"><svg class="ic" aria-hidden="true"><use href="#i-palette"/></svg>עמודי האירוע, עד הפרטים הקטנים</span></th></tr>
+              <tr><th scope="row"><div class="rh"><span class="ic-chip"><svg class="ic" aria-hidden="true"><use href="#i-blocks"/></svg></span><div class="feat">אלמנטים לבחירה, בסדר שלכם
+                <ul class="chips"><li>טקסט</li><li>תמונה</li><li>וידאו</li><li>פרטי האירוע</li><li>ההזמנה</li><li>תמונות מייצגות</li><li>אלבום בזמן אמת</li><li>לוח ברכות</li><li>צ'ק ליסט</li><li>קבוצת וואטסאפ</li><li>קישורי פגישה</li><li>איפה אני יושב?</li></ul></div></div></th><td class="c-free"><span class="v" role="img" aria-label="כלול"></span></td><td><span class="v" role="img" aria-label="כלול"></span></td></tr>
+              <tr><th scope="row"><div class="rh"><span class="ic-chip"><svg class="ic" aria-hidden="true"><use href="#i-image"/></svg></span><span class="feat">רקעים ועיצוב<small>רקעים מוכנים, תמונה שלכם או חיפוש ברשת</small></span></div></th><td class="c-free"><span class="v" role="img" aria-label="כלול"></span></td><td><span class="v" role="img" aria-label="כלול"></span></td></tr>
+              <tr><th scope="row"><div class="rh"><span class="ic-chip"><svg class="ic" aria-hidden="true"><use href="#i-type"/></svg></span><span class="feat">גופנים לכל כותרת וטקסט<small>גופני Google, גופנים שלכם וגופני אות.חיים</small></span></div></th><td class="c-free"><span class="v" role="img" aria-label="כלול"></span></td><td><span class="v" role="img" aria-label="כלול"></span></td></tr>
+              <tr><th scope="row"><div class="rh"><span class="ic-chip"><svg class="ic" aria-hidden="true"><use href="#i-music"/></svg></span><span class="feat">מוזיקת רקע</span></div></th><td class="c-free"><span class="v" role="img" aria-label="כלול"></span></td><td><span class="v" role="img" aria-label="כלול"></span></td></tr>
+              <tr><th scope="row"><div class="rh"><span class="ic-chip"><svg class="ic" aria-hidden="true"><use href="#i-clapper"/></svg></span><span class="feat">פתיח של וידאו או אנימציה<small>לפני שעמוד האורחים נפתח</small></span></div></th><td class="c-free"><span class="v" role="img" aria-label="כלול"></span></td><td><span class="v" role="img" aria-label="כלול"></span></td></tr>
+              <tr><th scope="row"><div class="rh"><span class="ic-chip"><svg class="ic" aria-hidden="true"><use href="#i-flame"/></svg></span><span class="feat">כפתור הנצחה</span></div></th><td class="c-free"><span class="v" role="img" aria-label="כלול"></span></td><td><span class="v" role="img" aria-label="כלול"></span></td></tr>
+              <tr><th scope="row"><div class="rh"><span class="ic-chip"><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg></span><span class="feat">נעילות ותזמון<small>מתי האורחים יכולים להעלות ולשנות</small></span></div></th><td class="c-free"><span class="v" role="img" aria-label="כלול"></span></td><td><span class="v" role="img" aria-label="כלול"></span></td></tr>
+              <tr><th scope="row"><div class="rh"><span class="ic-chip"><svg class="ic" aria-hidden="true"><use href="#i-access"/></svg></span><span class="feat">כפתור נגישות לאורחים</span></div></th><td class="c-free"><span class="v" role="img" aria-label="כלול"></span></td><td><span class="v" role="img" aria-label="כלול"></span></td></tr>
+              <tr><th scope="row"><div class="rh"><span class="ic-chip"><svg class="ic" aria-hidden="true"><use href="#i-qr"/></svg></span><span class="feat">קישור וקוד QR לשיתוף</span></div></th><td class="c-free"><span class="v" role="img" aria-label="כלול"></span></td><td><span class="v" role="img" aria-label="כלול"></span></td></tr>
+            </tbody>
+
+            <tbody data-reveal>
+              <tr class="cat"><th colspan="3" scope="rowgroup"><span class="cat-label ph-slap" style="--r:-1.5deg"><svg class="ic" aria-hidden="true"><use href="#i-clipboard"/></svg>ניהול האירוע</span></th></tr>
+              <tr><th scope="row"><div class="rh"><span class="ic-chip"><svg class="ic" aria-hidden="true"><use href="#i-dashboard"/></svg></span><span class="feat">לוח בקרה<small>אישורים, הושבה ותקציב במבט אחד</small></span></div></th><td class="c-free"><span class="v" role="img" aria-label="כלול"></span></td><td><span class="v" role="img" aria-label="כלול"></span></td></tr>
+              <tr><th scope="row"><div class="rh"><span class="ic-chip"><svg class="ic" aria-hidden="true"><use href="#i-bell"/></svg></span><span class="feat">עדכונים והתראות</span></div></th><td class="c-free"><span class="v" role="img" aria-label="כלול"></span></td><td><span class="v" role="img" aria-label="כלול"></span></td></tr>
+              <tr><th scope="row"><div class="rh"><span class="ic-chip"><svg class="ic" aria-hidden="true"><use href="#i-users"/></svg></span><span class="feat">מוזמנים<small>רשימה לפי משפחות, עם סנכרון ל-Google Sheets</small></span></div></th><td class="c-free"><span class="v" role="img" aria-label="כלול"></span></td><td><span class="v" role="img" aria-label="כלול"></span></td></tr>
+              <tr><th scope="row"><div class="rh"><span class="ic-chip"><svg class="ic" aria-hidden="true"><use href="#i-message"/></svg></span><span class="feat">אישורי הגעה<small>בוואטסאפ ובשיחות טלפון</small></span></div></th><td class="c-free"><span class="v" role="img" aria-label="כלול"></span></td><td><span class="v" role="img" aria-label="כלול"></span></td></tr>
+              <tr><th scope="row"><div class="rh"><span class="ic-chip"><svg class="ic" aria-hidden="true"><use href="#i-armchair"/></svg></span><span class="feat">סידור הושבה<small>מפת שולחנות והושבה מהירה</small></span></div></th><td class="c-free"><span class="v" role="img" aria-label="כלול"></span></td><td><span class="v" role="img" aria-label="כלול"></span></td></tr>
+              <tr><th scope="row"><div class="rh"><span class="ic-chip"><svg class="ic" aria-hidden="true"><use href="#i-utensils"/></svg></span><span class="feat">מנות וצרכים<small>מנות מיוחדות, אלרגיות והערות</small></span></div></th><td class="c-free"><span class="v" role="img" aria-label="כלול"></span></td><td><span class="v" role="img" aria-label="כלול"></span></td></tr>
+              <tr><th scope="row"><div class="rh"><span class="ic-chip"><svg class="ic" aria-hidden="true"><use href="#i-bus"/></svg></span><span class="feat">הסעה<small>נקודות איסוף וספירת נוסעים</small></span></div></th><td class="c-free"><span class="v" role="img" aria-label="כלול"></span></td><td><span class="v" role="img" aria-label="כלול"></span></td></tr>
+              <tr><th scope="row"><div class="rh"><span class="ic-chip"><svg class="ic" aria-hidden="true"><use href="#i-gift"/></svg></span><span class="feat">מתנות<small>רישום מהיר ותודה בוואטסאפ</small></span></div></th><td class="c-free"><span class="v" role="img" aria-label="כלול"></span></td><td><span class="v" role="img" aria-label="כלול"></span></td></tr>
+              <tr><th scope="row"><div class="rh"><span class="ic-chip"><svg class="ic" aria-hidden="true"><use href="#i-briefcase"/></svg></span><span class="feat">נותני שירות<small>טלפון, וואטסאפ, ניווט ודף קשר ליום האירוע</small></span></div></th><td class="c-free"><span class="v" role="img" aria-label="כלול"></span></td><td><span class="v" role="img" aria-label="כלול"></span></td></tr>
+              <tr><th scope="row"><div class="rh"><span class="ic-chip"><svg class="ic" aria-hidden="true"><use href="#i-wallet"/></svg></span><span class="feat">הוצאות ותקציב<small>תשלומים, מה שולם ומה נשאר לשלם</small></span></div></th><td class="c-free"><span class="v" role="img" aria-label="כלול"></span></td><td><span class="v" role="img" aria-label="כלול"></span></td></tr>
+              <tr><th scope="row"><div class="rh"><span class="ic-chip"><svg class="ic" aria-hidden="true"><use href="#i-sliders"/></svg></span><span class="feat">הגדרות<small>צדדים, מעגלי היכרות, עמודות ועמוד אישור ההגעה</small></span></div></th><td class="c-free"><span class="v" role="img" aria-label="כלול"></span></td><td><span class="v" role="img" aria-label="כלול"></span></td></tr>
+            </tbody>
+
+            <tbody data-reveal>
+              <tr class="cat"><th colspan="3" scope="rowgroup"><span class="cat-label ph-slap" style="--r:1deg"><svg class="ic" aria-hidden="true"><use href="#i-camera"/></svg>אלבומי תמונות משותפים, אתכם ועם האורחים</span></th></tr>
+              <tr><th scope="row"><div class="rh"><span class="ic-chip"><svg class="ic" aria-hidden="true"><use href="#i-upload"/></svg></span><span class="feat">האורחים מעלים, וכולם רואים<small>אלבום חי בזמן האירוע</small></span></div></th><td class="c-free"><span class="v" role="img" aria-label="כלול"></span></td><td><span class="v" role="img" aria-label="כלול"></span></td></tr>
+              <tr><th scope="row"><div class="rh"><span class="ic-chip"><svg class="ic" aria-hidden="true"><use href="#i-link"/></svg></span><span class="feat">אלבומים וקישורים<small>לאלבומים ב-Google Photos</small></span></div></th><td class="c-free"><span class="v" role="img" aria-label="כלול"></span></td><td><span class="v" role="img" aria-label="כלול"></span></td></tr>
+              <tr><th scope="row"><div class="rh"><span class="ic-chip"><svg class="ic" aria-hidden="true"><use href="#i-shrink"/></svg></span><span class="feat">איכות דחוסה או מקורית<small>דחוסה כברירת מחדל, כדי לחסוך מקום</small></span></div></th><td class="c-free"><span class="v" role="img" aria-label="כלול"></span></td><td><span class="v" role="img" aria-label="כלול"></span></td></tr>
+              <tr><th scope="row"><div class="rh"><span class="ic-chip"><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg></span><span class="feat">הכל נשמר אצלכם<small>בחשבון Google שלכם</small></span></div></th><td class="c-free"><span class="v" role="img" aria-label="כלול"></span></td><td><span class="v" role="img" aria-label="כלול"></span></td></tr>
+            </tbody>
+
+            <tbody data-reveal>
+              <tr class="cat"><th colspan="3" scope="rowgroup"><span class="cat-label ph-slap" style="--r:-1deg"><svg class="ic" aria-hidden="true"><use href="#i-userplus"/></svg>מנהלים ביחד</span></th></tr>
+              <tr><th scope="row"><div class="rh"><span class="ic-chip"><svg class="ic" aria-hidden="true"><use href="#i-userplus"/></svg></span><span class="feat">שותפים לניהול האירוע</span></div></th><td class="c-free"><span class="v" role="img" aria-label="כלול"></span></td><td><span class="v" role="img" aria-label="כלול"></span></td></tr>
+              <tr><th scope="row"><div class="rh"><span class="ic-chip"><svg class="ic" aria-hidden="true"><use href="#i-key"/></svg></span><span class="feat">סיסמת שותף לעמוד האורחים</span></div></th><td class="c-free"><span class="v" role="img" aria-label="כלול"></span></td><td><span class="v" role="img" aria-label="כלול"></span></td></tr>
+            </tbody>
+
+            <tbody data-reveal class="only-full">
+              <tr class="cat"><th colspan="3" scope="rowgroup"><span class="cat-label ph-slap" style="--r:1.5deg"><svg class="ic" aria-hidden="true"><use href="#i-crown"/></svg>רק במסלול המלא</span></th></tr>
+              <tr><th scope="row"><div class="rh"><span class="ic-chip"><svg class="ic" aria-hidden="true"><use href="#i-users"/></svg></span><span class="feat">חיבור של יותר ממשתמש Google אחד<small>וכל אחד יכול לפתוח כמה אירועים שרק ירצה</small></span></div></th><td class="c-free"><span class="x" role="img" aria-label="לא כלול"></span></td><td><span class="v" role="img" aria-label="כלול"></span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="arrow-note note-same" aria-hidden="true" data-reveal>
+        <span class="ph-note ph-slap" style="--r:3deg">כל השאר? זהה בשני המסלולים.</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================== 4. WHAT I ASK -->
+  <section id="ask" class="ea-sec" aria-labelledby="ask-title">
+    <div class="corner-sheets" aria-hidden="true">
+      <svg class="sheet sheet-bottom" viewBox="-20 600 900 420" preserveAspectRatio="xMinYMax meet"><g filter="url(#ph-torn)"><path fill="#ece0ee" d="M-20 1020 L -20 600 C 120 660, 250 630, 400 740 C 540 840, 690 830, 860 1020 Z"/></g></svg>
+    </div>
+
+    <div class="sec-head" data-reveal>
+      <h2 id="ask-title" class="ea-h2 ea-h2-ask ph-slap" style="--r:-1deg">
+        <span class="ph-tape tape-h" aria-hidden="true"></span>
+        <span>מה אני מבקש בתמורה?</span>
+        <span class="h2-note">לא הרבה...</span>
+      </h2>
+    </div>
+
+    <ol class="asks">
+      <li class="ask-card" data-reveal>
+        <div class="ask-paper ph-slap" style="--r:-2deg">
+          <span class="ph-tape tape-a" aria-hidden="true"></span>
+          <span class="ask-num" aria-hidden="true">1</span>
+          <span class="ask-icon ic-pink" aria-hidden="true"><svg class="ic"><use href="#i-megaphone"/></svg></span>
+          <p class="ask-text">תעזרו לי להפיץ את האתר, כדי שעוד אנשים יהנו</p>
+          <button type="button" class="ea-btn btn-share" data-share>
+            <svg class="ic" aria-hidden="true"><use href="#i-share"/></svg>
+            <span>שיתוף העמוד</span>
+          </button>
+          <p class="share-status" id="share-status" role="status" aria-live="polite"></p>
+        </div>
+      </li>
+      <li class="ask-card" data-reveal>
+        <div class="ask-paper ph-slap" style="--r:1.5deg;--d:.12s">
+          <span class="ph-tape tape-b" aria-hidden="true"></span>
+          <span class="ask-num" aria-hidden="true">2</span>
+          <a class="ask-icon ic-flame flame-link" href="https://www.ot-hayim.co.il/" target="_blank" rel="noopener noreferrer" aria-label="אתר אות.חיים (נפתח בחלון חדש)"><svg class="ic" aria-hidden="true"><use href="#i-flame"/></svg></a>
+          <p class="ask-text">בעמוד האורחים שלכם, תשקיעו ותחפשו לכם גופן מתאים מאתר <a class="text-link" href="https://www.ot-hayim.co.il/" target="_blank" rel="noopener noreferrer">אות.חיים<span class="sr-only"> (נפתח בחלון חדש)</span></a></p>
+        </div>
+      </li>
+      <li class="ask-card" data-reveal>
+        <div class="ask-paper ph-slap" style="--r:-1deg;--d:.24s">
+          <span class="ph-tape tape-a" aria-hidden="true"></span>
+          <span class="ask-num" aria-hidden="true">3</span>
+          <span class="ask-icon ic-teal" aria-hidden="true"><svg class="ic"><use href="#i-users"/></svg></span>
+          <p class="ask-text">תצטרפו לקהילה שלנו, לתמיכה, לעזרה לחברים נוספים ולרעיונות לשיפור</p>
+          <a class="ea-btn btn-wa" href="https://chat.whatsapp.com/HrTyFwViafZ1pIJ2VYwChJ" target="_blank" rel="noopener noreferrer">
+            <svg class="ic ic-fill" aria-hidden="true"><use href="#i-whatsapp"/></svg>
+            <span>הצטרפות לקבוצת הוואטסאפ<span class="sr-only"> (נפתח בחלון חדש)</span></span>
+          </a>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <!-- ===================================================== 5. CLOSING -->
+  <section id="try" class="ea-sec ea-closing" aria-labelledby="try-title">
+    <div class="corner-sheets" aria-hidden="true">
+      <svg class="sheet sheet-top" viewBox="560 -20 900 420" preserveAspectRatio="xMaxYMin meet"><g filter="url(#ph-torn)"><path fill="#e2d2e8" d="M1460 -20 L 560 -20 C 700 110, 860 70, 1000 190 C 1150 310, 1290 260, 1460 380 Z"/></g></svg>
+    </div>
+
+    <div class="sec-head" data-reveal>
+      <h2 id="try-title" class="ea-h2 ph-slap" style="--r:1.5deg">
+        <span class="ph-tape tape-h" aria-hidden="true"></span>
+        <svg class="ic" aria-hidden="true"><use href="#i-party"/></svg>
+        יאללה, לנסות?
+      </h2>
+    </div>
+
+    <div class="closing-grid" data-reveal>
+      <div class="cta-wrap">
+        <a class="ph-crazy ph-slap burst-btn" style="--r:-6deg;--d:.1s" href="https://eruaparua.shpatzappz.link/" target="_blank" rel="noopener noreferrer" aria-label="לאתר האפליקציה אירוע פרוע (נפתח בחלון חדש)">
+          <svg class="burst-shape" aria-hidden="true" preserveAspectRatio="none"><use href="#burst"/></svg>
+          <svg class="ic burst-icon" aria-hidden="true"><use href="#i-party"/></svg>
+          <span class="ph-torn-label">לאתר האפליקציה</span>
+        </a>
+      </div>
+
+      <div class="closing-mag">
+        <a class="mag-link mag-small ph-slap ph-lift" style="--r:4deg;--d:.3s" href="https://eruaparua.shpatzappz.link/demo" target="_blank" rel="noopener noreferrer" aria-label="הצצה לאירוע לדוגמה: עמוד האורחים של נועה ואיתי (נפתח בחלון חדש)">
+          <div class="ph-mag ph-peel">
+            <div class="mag-head"><span class="mag-title">אירוע פרוע</span></div>
+            <img class="mag-img" src="/assets/img/events-app/demo-cover-320.webp" alt="" width="320" height="574" loading="lazy" decoding="async">
+          </div>
+        </a>
+        <div class="arrow-note note-mag2" aria-hidden="true">
+          <span class="ph-slap" style="--d:.6s"><svg class="ph-arrow arr-mag2" style="color:#ff5d8f"><use href="#arrow-up"/></svg></span>
+          <span class="ph-note ph-slap" style="--r:-4deg;--d:.45s">או הצצה לאירוע לדוגמה</span>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="ea-foot">
+  <p>
+    <a href="/">אוהד שפינדל</a>
+    <span aria-hidden="true">·</span>
+    <a href="/#projects">כל הפרויקטים</a>
+    <span aria-hidden="true">·</span>
+    <a href="/privacy-policy">הצהרת פרטיות</a>
+  </p>
+</footer>
+</body>
+</html>

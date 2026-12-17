@@ -137,8 +137,23 @@ const SITE_CONTENT = {
    *   download - the install file. See the block below; leave `file: null`
    *              and the button shows as "בקרוב" instead of a dead link.
    *   links    - buttons on the project page
+   *   href     - optional. A project that has its own standalone page: the
+   *              card opens this address instead of #projects/<id>, and the
+   *              fields above that only feed the detail view can be left out.
    * -------------------------------------- */
   projects: [
+    {
+      // Has its own page (public/events-app.html, the app's paper look), so
+      // the card links there instead of opening a detail view.
+      id: 'events-app',
+      title: 'אירוע פרוע\n\nהבית של כל האירועים שלכם',
+      blurb: 'אתר אירועים פרטי משלכם, בחינם: עמוד אורחים מעוצב, אלבומי תמונות משותפים עם האורחים, אישורי הגעה, סידור הושבה וכל ניהול האירוע במקום אחד.',
+      tags: ['אתר אינטרנט', 'אירועים', 'חינם'],
+      image: 'assets/img/events-app/logo-hero.webp',
+      imageFit: 'contain',
+      imageBg: '#f6efe6',
+      href: '/events-app',
+    },
     {
       id: 'spill-it-out',
       // Blank line = subtitle break; the single newline splits the headline
