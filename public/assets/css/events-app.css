@@ -771,16 +771,15 @@ button { font: inherit; color: inherit; }
   margin-inline-end: 0.5rem;
 }
 .arr-plan { rotate: -125deg; margin-top: -0.3rem; }
-/* second line of the note: my face sticker beside the words, in pink so it
-   reads as a separate remark from the purple "הכל. בחינם." */
-.why-row { display: inline-flex; align-items: center; gap: 0.3rem; margin-top: 0.25rem; }
+/* second line of the note, in red, with my face as an emoji-sized sticker at its end */
+.note-why { margin-top: 0.25rem; font-size: 1.05rem; white-space: normal; max-width: 8rem; color: #d32020; }
 .why-face {
-  width: 2.6rem;
-  height: auto;
-  filter: drop-shadow(2px 3px 1px var(--ph-contact)) drop-shadow(6px 9px 9px var(--ph-cast));
+  display: inline-block;
+  width: auto;
+  height: 1.3em;
+  vertical-align: -0.28em;
 }
-.note-why { font-size: 1.05rem; white-space: normal; max-width: 7.5rem; color: #c2185b; }
-@media (min-width: 1024px) { .why-face { width: 3.6rem; } .note-why { font-size: 1.5rem; max-width: none; white-space: nowrap; } }
+@media (min-width: 1024px) { .note-why { font-size: 1.5rem; max-width: none; white-space: nowrap; } }
 .plan-card {
   position: relative;
   display: flex;
