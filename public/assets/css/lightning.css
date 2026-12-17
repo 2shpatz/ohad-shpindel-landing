@@ -20,15 +20,15 @@
    plus a tight halo, then a wider soft one. */
 .hero-title h1 {
   --zap-outline:
-    0 0 0.05em #fff,
-    0 0 0.16em rgba(255, 255, 255, 0.75),
-    0 0 0.4em rgba(255, 255, 255, 0.35);
+    0 0 0.04em #fff,
+    0 0 0.14em rgba(255, 255, 255, 0.9),
+    0 0 0.38em rgba(255, 255, 255, 0.5);
 }
 
 .zap-l {
   display: inline-block;
   color: var(--c);
-  -webkit-text-stroke: 2px rgba(255, 255, 255, 0.95);
+  -webkit-text-stroke: 3px #fff;
   paint-order: stroke fill;
   text-shadow: var(--zap-outline);
 }
@@ -147,8 +147,8 @@
      shows up as a lit rectangle. */
   background: radial-gradient(
     ellipse closest-side at center,
-    rgba(214, 145, 192, 0.46) 0%,
-    rgba(123, 51, 125, 0.26) 48%,
+    rgba(214, 145, 192, 0.3) 0%,
+    rgba(123, 51, 125, 0.2) 48%,
     transparent 100%
   );
   opacity: 0;

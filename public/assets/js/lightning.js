@@ -23,8 +23,10 @@
 const Lightning = (() => {
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // Letter colours: the old gradient-text stops, sampled per letter.
-  const STOPS = [[245, 213, 224], [230, 176, 207], [200, 116, 178]];
+  // Letter colours, sampled per letter. Deliberately dark (accent to mid plum):
+  // the white outline and glow carry the legibility, and a deep fill makes them
+  // read as a lit neon edge instead of pale on pale.
+  const STOPS = [[200, 116, 178], [160, 80, 160], [123, 51, 125]];
 
   const RING_MS = 150;       // delay between rings of letters
   const START_MS = 380;      // darkness before the first strike
@@ -59,7 +61,9 @@ const Lightning = (() => {
 
   /* ---------- building the letters and the canvas ---------- */
 
-  function build() {
+  // Just the letters. Used on its own under prefers-reduced-motion, so the
+  // outline and colours look the same there; no canvas, timers or animation.
+  function splitLetters() {
     const text = h1.textContent.trim();
     h1.setAttribute('aria-label', text);
     // The wordmark is Latin: lay the letters out left to right whatever the
@@ -80,6 +84,10 @@ const Lightning = (() => {
       h1.appendChild(el);
       return el;
     });
+  }
+
+  function build() {
+    splitLetters();
 
     canvas = document.createElement('canvas');
     canvas.className = 'zap-canvas';
@@ -357,6 +365,7 @@ const Lightning = (() => {
     if (!h1) return;
 
     if (reduced) {
+      splitLetters();
       title.classList.add('is-done');
       return;
     }
