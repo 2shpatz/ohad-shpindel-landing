@@ -619,11 +619,16 @@
 @media (hover: hover) {
   .photo-next:hover {
     background: var(--sheen-strong);
-    transform: translateX(-3px); /* RTL: "onward" is leftward */
   }
+  /* The arrow nudges, not the button: a button that slides 3px sideways leaves
+     the cursor's edge strip and loses its own hover. */
+  .photo-next:hover svg { transform: translateX(-3px); } /* RTL: "onward" is leftward */
 }
 
-.photo-next svg { width: 18px; height: 18px; }
+.photo-next svg {
+  width: 18px; height: 18px;
+  transition: transform var(--dur-fast) var(--ease-spring);
+}
 
 .photo-hint {
   color: var(--text-muted);
@@ -737,7 +742,8 @@
 }
 
 @media (hover: hover) {
-  .project-card:hover .project-thumb img { transform: scale(1.06); }
+  .project-card:hover .project-thumb img,
+  .project-card.is-hover .project-thumb img { transform: scale(1.06); }
 }
 
 .project-thumb-placeholder {
@@ -820,7 +826,8 @@
 
 /* RTL: the "read more" arrow points right-to-left. */
 @media (hover: hover) {
-  .project-card:hover .project-more svg { transform: translateX(-4px); }
+  .project-card:hover .project-more svg,
+  .project-card.is-hover .project-more svg { transform: translateX(-4px); }
 }
 
 /* The line after a break in a title is a subtitle, not a second headline -
@@ -2167,7 +2174,8 @@
 }
 
 @media (hover: hover) {
-  .support-card:hover {
+  .support-card:hover,
+  .support-card.is-hover {
     border-color: color-mix(in srgb, var(--accent, var(--accent-primary)) 52%, transparent);
     box-shadow: 0 16px 44px color-mix(in srgb, var(--accent, var(--accent-primary)) 20%, transparent);
   }
@@ -2185,7 +2193,8 @@
 }
 
 @media (hover: hover) {
-  .support-card:hover .support-icon { transform: scale(1.1) rotate(-6deg); }
+  .support-card:hover .support-icon,
+  .support-card.is-hover .support-icon { transform: scale(1.1) rotate(-6deg); }
 }
 
 .support-icon svg { width: 27px; height: 27px; }
@@ -2598,14 +2607,14 @@
 .wa-group:focus-visible {
   background: rgba(37, 211, 102, 0.14);
   border-color: var(--brand-whatsapp);
-  transform: translateY(-1px);
+  transform: scale(1.02);
 }
 
 @media (hover: hover) {
   .wa-group:hover {
     background: rgba(37, 211, 102, 0.14);
     border-color: var(--brand-whatsapp);
-    transform: translateY(-1px);
+    transform: scale(1.02);
   }
 }
 

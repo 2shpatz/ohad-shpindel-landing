@@ -120,39 +120,90 @@ const Motion = (() => {
     initTilt();
   }
 
-  // Buttons drift slightly toward the cursor when it's close.
-  function initMagnetic() {
-    document.addEventListener('pointermove', (e) => {
-      const el = e.target.closest?.('.magnetic');
+  /* Pointer-driven transforms (magnetic buttons, card tilt) share one rule: the
+   * pointer is judged against the element's RESTING box, never its moved one.
+   *
+   * Judging by the moved box is what made these effects glitchy. A card that
+   * lifts 4px slides out from under a cursor parked near its bottom edge, so the
+   * browser reports the pointer as having left, the card drops back, the pointer
+   * is over it again, and it lifts again - a flicker loop. And `pointerout`
+   * bubbles from every child, so crossing from a card onto its own button or
+   * icon reset the whole card mid-hover.
+   *
+   * So: on first contact the resting box is measured once (page coordinates, so
+   * scrolling cannot stale it), the effect is computed from that box, and it only
+   * ends when the pointer leaves that box (or the window, or the element is gone).
+   * `is-hover` mirrors :hover for the same period, so the CSS hover styling does
+   * not flicker in the strip the moved element no longer covers. */
+  const HOVER_SLOP = 2; // px of grace around the resting box
+
+  function trackHover(selector, apply) {
+    let el = null;
+    let box = null;
+
+    const release = () => {
       if (!el) return;
-      const r = el.getBoundingClientRect();
-      const dx = e.clientX - (r.left + r.width / 2);
-      const dy = e.clientY - (r.top + r.height / 2);
-      el.style.transform = `translate(${dx * 0.14}px, ${dy * 0.22}px)`;
+      el.style.transform = '';
+      el.classList.remove('is-hover');
+      el = null;
+      box = null;
+    };
+
+    const inside = (e) =>
+      e.pageX >= box.left - HOVER_SLOP && e.pageX <= box.left + box.width + HOVER_SLOP &&
+      e.pageY >= box.top - HOVER_SLOP && e.pageY <= box.top + box.height + HOVER_SLOP;
+
+    document.addEventListener('pointermove', (e) => {
+      if (e.pointerType === 'touch') return;
+      if (el && (!el.isConnected || !el.offsetParent || !inside(e))) release();
+      if (!el) {
+        const hit = e.target.closest?.(selector);
+        if (!hit) return;
+        const r = hit.getBoundingClientRect();
+        el = hit;
+        box = { left: r.left + scrollX, top: r.top + scrollY, width: r.width, height: r.height };
+        el.classList.add('is-hover');
+      }
+      el.style.transform = apply(el, box, e.pageX - box.left, e.pageY - box.top);
     }, { passive: true });
 
-    document.addEventListener('pointerout', (e) => {
-      const el = e.target.closest?.('.magnetic');
-      if (el) el.style.transform = '';
-    }, { passive: true });
+    // Leaving the window produces no further pointermove, so end it explicitly.
+    document.documentElement.addEventListener('pointerleave', release, { passive: true });
+    addEventListener('blur', release);
+    addEventListener('resize', release);
+    addEventListener('hashchange', release);
+  }
+
+  // Buttons drift slightly toward the cursor when it's close - but never further
+  // than the room their parent actually has. A full-width button in a card has
+  // none, and used to slide out past the card's padding.
+  function initMagnetic() {
+    const MAX_X = 12, MAX_Y = 8;
+    trackHover('.magnetic', (el, box, x, y) => {
+      const dx = x - box.width / 2;
+      const dy = y - box.height / 2;
+      const parent = el.parentElement;
+      let room = MAX_X;
+      if (parent) {
+        const cs = getComputedStyle(parent);
+        const inner = parent.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+        room = Math.min(MAX_X, Math.max(0, (inner - box.width) / 2));
+      }
+      const tx = Math.max(-room, Math.min(room, dx * 0.14));
+      const ty = Math.max(-MAX_Y, Math.min(MAX_Y, dy * 0.22));
+      return `translate(${tx.toFixed(1)}px, ${ty.toFixed(1)}px)`;
+    });
   }
 
   // Subtle 3D tilt on cards.
   function initTilt() {
-    document.addEventListener('pointermove', (e) => {
-      const el = e.target.closest?.('.tilt');
-      if (!el) return;
-      const r = el.getBoundingClientRect();
-      const px = (e.clientX - r.left) / r.width - 0.5;
-      const py = (e.clientY - r.top) / r.height - 0.5;
-      el.style.transform =
-        `perspective(900px) rotateX(${-py * 5}deg) rotateY(${px * 5}deg) translateY(-4px)`;
-    }, { passive: true });
-
-    document.addEventListener('pointerout', (e) => {
-      const el = e.target.closest?.('.tilt');
-      if (el) el.style.transform = '';
-    }, { passive: true });
+    trackHover('.tilt', (el, box, x, y) => {
+      const px = x / box.width - 0.5;
+      const py = y / box.height - 0.5;
+      const cx = Math.max(-0.5, Math.min(0.5, px));
+      const cy = Math.max(-0.5, Math.min(0.5, py));
+      return `perspective(900px) rotateX(${-cy * 5}deg) rotateY(${cx * 5}deg) translateY(-4px)`;
+    });
   }
 
   /* ---------- hero word rotator ---------- */
