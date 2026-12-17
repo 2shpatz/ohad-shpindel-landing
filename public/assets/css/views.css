@@ -793,6 +793,12 @@
   gap: 7px;
   margin-block-start: 4px;
   justify-content: center;
+  /* The row's height is shared across the card band: when another card's tags
+   * wrap to two lines, a card whose tags fit on one line must not stretch its
+   * pills to the full row height. Keep them at their own height, at the top,
+   * in line with the other cards' first line. */
+  align-content: flex-start;
+  align-items: flex-start;
 }
 
 /* An empty tag row still holds its (zero-height) place in the shared rows. */
