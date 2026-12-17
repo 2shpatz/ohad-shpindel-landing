@@ -107,10 +107,12 @@
   }
 }
 
-.arcade-btn:hover {
-  color: var(--text-primary);
-  border-color: var(--border-strong);
-  transform: translateY(-2px);
+@media (hover: hover) {
+  .arcade-btn:hover {
+    color: var(--text-primary);
+    border-color: var(--border-strong);
+    transform: translateY(-2px);
+  }
 }
 
 .arcade-btn:active { transform: scale(0.95); }
@@ -163,7 +165,9 @@
   transform: none;
 }
 
-.arcade-bubble:hover { border-color: var(--accent-primary); }
+@media (hover: hover) {
+  .arcade-bubble:hover { border-color: var(--accent-primary); }
+}
 
 /* Phone: the cluster is at the top, so the bubble hangs below it and its tail
  * points up. `inset-inline-end: 0` lines it up with the cluster's outer edge
@@ -211,7 +215,9 @@
 }
 
 /* `.bubble-x` itself is shared with the portrait bubble (views.css). */
-.arcade-bubble:hover .bubble-x { color: var(--accent-primary); }
+@media (hover: hover) {
+  .arcade-bubble:hover .bubble-x { color: var(--accent-primary); }
+}
 
 @media (prefers-reduced-motion: reduce) {
   .arcade-bubble { transition: opacity var(--dur-fast); transform: none; }

@@ -78,7 +78,9 @@
   object-position: center;
 }
 
-.brand:hover .brand-mark { transform: rotate(-8deg) scale(1.08); }
+@media (hover: hover) {
+  .brand:hover .brand-mark { transform: rotate(-8deg) scale(1.08); }
+}
 
 /* ---------- Tabs ---------- */
 
@@ -107,7 +109,9 @@
   transition: color var(--dur-fast);
 }
 
-.tab:hover { color: var(--text-primary); }
+@media (hover: hover) {
+  .tab:hover { color: var(--text-primary); }
+}
 
 .tab[aria-selected="true"] {
   color: var(--on-accent);
@@ -170,10 +174,10 @@
   gap: 3px;
   padding: 8px 4px;
   border-radius: var(--radius-md);
-  font-size: 0.85rem;
+  font-size: 0.92rem;
   font-weight: 600;
   min-height: 48px; /* touch target */
-  color: var(--text-muted);
+  color: var(--text-secondary);
   transition: color var(--dur-fast), transform var(--dur-fast) var(--ease-spring);
 }
 
@@ -256,9 +260,11 @@
   box-shadow: var(--shadow-glow);
 }
 
-.btn-primary:hover {
-  box-shadow: 0 16px 48px rgba(200, 116, 178, 0.46);
-  transform: translateY(-2px);
+@media (hover: hover) {
+  .btn-primary:hover {
+    box-shadow: 0 16px 48px rgba(200, 116, 178, 0.46);
+    transform: translateY(-2px);
+  }
 }
 
 .btn-ghost {
@@ -268,10 +274,12 @@
   backdrop-filter: blur(8px);
 }
 
-.btn-ghost:hover {
-  background: var(--bg-card-hover);
-  border-color: var(--border-strong);
-  transform: translateY(-2px);
+@media (hover: hover) {
+  .btn-ghost:hover {
+    background: var(--bg-card-hover);
+    border-color: var(--border-strong);
+    transform: translateY(-2px);
+  }
 }
 
 .btn-whatsapp {
@@ -280,9 +288,11 @@
   box-shadow: 0 12px 32px rgba(37, 211, 102, 0.3);
 }
 
-.btn-whatsapp:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 16px 44px rgba(37, 211, 102, 0.44);
+@media (hover: hover) {
+  .btn-whatsapp:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 16px 44px rgba(37, 211, 102, 0.44);
+  }
 }
 
 .btn:active { transform: translateY(0) scale(0.97); }
@@ -313,10 +323,12 @@
     transform var(--dur-med) var(--ease-out-expo);
 }
 
-.card:hover {
-  background: var(--bg-card-hover);
-  border-color: var(--border-strong);
-  box-shadow: var(--shadow-md);
+@media (hover: hover) {
+  .card:hover {
+    background: var(--bg-card-hover);
+    border-color: var(--border-strong);
+    box-shadow: var(--shadow-md);
+  }
 }
 
 /* A soft light that follows the cursor across the card. */
@@ -335,7 +347,9 @@
   transition: opacity var(--dur-med);
 }
 
-.card:hover::before { opacity: 1; }
+@media (hover: hover) {
+  .card:hover::before { opacity: 1; }
+}
 
 .tilt { transform-style: preserve-3d; will-change: transform; }
 
@@ -426,7 +440,10 @@
 
 .field input:focus,
 .field textarea:focus {
-  outline: none;
+  /* Transparent, not none: box-shadow is dropped in forced-colors mode, but a
+     transparent outline is repainted in a system colour, so focus stays visible. */
+  outline: 2px solid transparent;
+  outline-offset: 2px;
   border-color: var(--accent-primary);
   background: var(--sheen-mid);
   box-shadow: 0 0 0 3px rgba(214, 145, 192, 0.24);

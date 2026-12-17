@@ -172,9 +172,11 @@
     background var(--dur-fast);
 }
 
-.portrait-bubble:hover {
-  background: var(--bg-card-hover);
-  border-color: var(--accent-primary);
+@media (hover: hover) {
+  .portrait-bubble:hover {
+    background: var(--bg-card-hover);
+    border-color: var(--accent-primary);
+  }
 }
 
 /* The dismiss hint. Decoration - the whole bubble is the target, and the
@@ -189,7 +191,9 @@
   transition: color var(--dur-fast);
 }
 
-.portrait-bubble:hover .bubble-x { color: var(--accent-primary); }
+@media (hover: hover) {
+  .portrait-bubble:hover .bubble-x { color: var(--accent-primary); }
+}
 
 /* Pressed: it shrinks away, then Motion takes it out of the layout. */
 .portrait-bubble.is-gone {
@@ -421,9 +425,14 @@
   transition: color var(--dur-fast) ease;
 }
 
-.text-link:hover,
 .text-link:focus-visible {
   color: var(--accent-secondary);
+}
+
+@media (hover: hover) {
+  .text-link:hover {
+    color: var(--accent-secondary);
+  }
 }
 
 .highlight-grid {
@@ -592,9 +601,11 @@
   transition: background var(--dur-fast), transform var(--dur-fast) var(--ease-spring);
 }
 
-.photo-next:hover {
-  background: var(--sheen-strong);
-  transform: translateX(-3px); /* RTL: "onward" is leftward */
+@media (hover: hover) {
+  .photo-next:hover {
+    background: var(--sheen-strong);
+    transform: translateX(-3px); /* RTL: "onward" is leftward */
+  }
 }
 
 .photo-next svg { width: 18px; height: 18px; }
@@ -710,7 +721,9 @@
   padding: 14px;
 }
 
-.project-card:hover .project-thumb img { transform: scale(1.06); }
+@media (hover: hover) {
+  .project-card:hover .project-thumb img { transform: scale(1.06); }
+}
 
 .project-thumb-placeholder {
   position: absolute;
@@ -791,7 +804,9 @@
 }
 
 /* RTL: the "read more" arrow points right-to-left. */
-.project-card:hover .project-more svg { transform: translateX(-4px); }
+@media (hover: hover) {
+  .project-card:hover .project-more svg { transform: translateX(-4px); }
+}
 
 /* The line after a break in a title is a subtitle, not a second headline -
  * sized off the heading it sits in (em, not rem) so it stays in proportion on
@@ -845,9 +860,11 @@
   transition: color var(--dur-fast), gap var(--dur-fast);
 }
 
-.project-detail .back-link:hover {
-  color: var(--accent-primary);
-  gap: 11px;
+@media (hover: hover) {
+  .project-detail .back-link:hover {
+    color: var(--accent-primary);
+    gap: 11px;
+  }
 }
 
 .project-detail .back-link svg { width: 16px; height: 16px; }
@@ -1042,9 +1059,11 @@
   z-index: 20;
 }
 
-.shot-nav:hover {
-  border-color: var(--border-strong);
-  background: var(--bg-card-hover);
+@media (hover: hover) {
+  .shot-nav:hover {
+    border-color: var(--border-strong);
+    background: var(--bg-card-hover);
+  }
 }
 
 .shot-reel {
@@ -1090,8 +1109,10 @@
   box-shadow: var(--shadow-md), var(--shadow-glow);
 }
 
-.shot-slide.is-side:hover {
-  opacity: 0.72;
+@media (hover: hover) {
+  .shot-slide.is-side:hover {
+    opacity: 0.72;
+  }
 }
 
 /* Beyond the immediate neighbours: gone, and out of the tab order with it. */
@@ -1166,7 +1187,9 @@
   inset: -18px -7px;
 }
 
-.shot-dot:hover { background: var(--accent-secondary); }
+@media (hover: hover) {
+  .shot-dot:hover { background: var(--accent-secondary); }
+}
 
 .shot-dot.is-active {
   width: 26px;
@@ -1304,7 +1327,9 @@
   transition: background var(--dur-fast), color var(--dur-fast);
 }
 
-.shot-lightbox-close:hover { background: var(--accent-secondary); color: var(--on-accent); }
+@media (hover: hover) {
+  .shot-lightbox-close:hover { background: var(--accent-secondary); color: var(--on-accent); }
+}
 
 /* ---- controls stripped away (a tap on the picture) ----
  * `visibility: hidden` rather than `display: none`, for two reasons: opacity
@@ -1923,8 +1948,10 @@
   overflow: hidden;
 }
 
-.project-download .btn:hover {
-  box-shadow: 0 16px 36px rgba(216, 170, 45, 0.42);
+@media (hover: hover) {
+  .project-download .btn:hover {
+    box-shadow: 0 16px 36px rgba(216, 170, 45, 0.42);
+  }
 }
 
 .download-badge-icon {
@@ -1951,8 +1978,10 @@
   overflow: hidden;
 }
 
-.project-title-cta .btn:hover {
-  box-shadow: 0 16px 36px rgba(216, 170, 45, 0.42);
+@media (hover: hover) {
+  .project-title-cta .btn:hover {
+    box-shadow: 0 16px 36px rgba(216, 170, 45, 0.42);
+  }
 }
 
 .project-title-cta .btn svg {
@@ -2122,9 +2151,11 @@
   border-color: color-mix(in srgb, var(--accent, var(--accent-primary)) 26%, transparent);
 }
 
-.support-card:hover {
-  border-color: color-mix(in srgb, var(--accent, var(--accent-primary)) 52%, transparent);
-  box-shadow: 0 16px 44px color-mix(in srgb, var(--accent, var(--accent-primary)) 20%, transparent);
+@media (hover: hover) {
+  .support-card:hover {
+    border-color: color-mix(in srgb, var(--accent, var(--accent-primary)) 52%, transparent);
+    box-shadow: 0 16px 44px color-mix(in srgb, var(--accent, var(--accent-primary)) 20%, transparent);
+  }
 }
 
 .support-icon {
@@ -2138,7 +2169,9 @@
   transition: transform var(--dur-med) var(--ease-spring);
 }
 
-.support-card:hover .support-icon { transform: scale(1.1) rotate(-6deg); }
+@media (hover: hover) {
+  .support-card:hover .support-icon { transform: scale(1.1) rotate(-6deg); }
+}
 
 .support-icon svg { width: 27px; height: 27px; }
 
@@ -2189,9 +2222,11 @@
   transition: background var(--dur-fast), border-color var(--dur-fast);
 }
 
-.handle-box:hover {
-  background: var(--sheen-strong);
-  border-color: var(--accent, var(--accent-primary));
+@media (hover: hover) {
+  .handle-box:hover {
+    background: var(--sheen-strong);
+    border-color: var(--accent, var(--accent-primary));
+  }
 }
 
 .handle-box svg { width: 17px; height: 17px; opacity: 0.7; }
@@ -2358,7 +2393,9 @@
   transition: background var(--dur-fast), border-color var(--dur-fast), transform var(--dur-fast);
 }
 
-.amount-chip:hover { background: var(--sheen-strong); }
+@media (hover: hover) {
+  .amount-chip:hover { background: var(--sheen-strong); }
+}
 .amount-chip:active { transform: scale(0.97); }
 
 /* Selection is tinted rather than filled: `--accent` is whatever the platform's
@@ -2421,7 +2458,8 @@
 }
 
 .amount-input-wrap input:focus {
-  outline: none;
+  outline: 2px solid transparent; /* visible in forced-colors; see .field focus */
+  outline-offset: 2px;
   border-color: var(--accent);
   background: var(--sheen-mid);
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 26%, transparent);
@@ -2542,11 +2580,18 @@
   transition: background var(--dur-fast), border-color var(--dur-fast), transform var(--dur-fast);
 }
 
-.wa-group:hover,
 .wa-group:focus-visible {
   background: rgba(37, 211, 102, 0.14);
   border-color: var(--brand-whatsapp);
   transform: translateY(-1px);
+}
+
+@media (hover: hover) {
+  .wa-group:hover {
+    background: rgba(37, 211, 102, 0.14);
+    border-color: var(--brand-whatsapp);
+    transform: translateY(-1px);
+  }
 }
 
 .wa-group svg {
@@ -2659,7 +2704,9 @@
 }
 
 .direct-row a { transition: color var(--dur-fast); }
-.direct-row a:hover { color: var(--accent-primary); }
+@media (hover: hover) {
+  .direct-row a:hover { color: var(--accent-primary); }
+}
 
 /* ---- Closing picture ---- */
 
@@ -2700,8 +2747,11 @@
   transition: color var(--dur-fast);
 }
 
-.link-btn:hover,
 .link-btn:focus-visible { color: var(--accent-primary); }
+
+@media (hover: hover) {
+  .link-btn:hover { color: var(--accent-primary); }
+}
 
 .response-note {
   display: inline-flex;
