@@ -72,8 +72,8 @@
   margin-block-end: 10px;
 }
 
-/* The masthead: the brand wordmark across the top of the page, the person's
-   name under it as a subtitle, above the portrait-and-copy grid. */
+/* The masthead: the brand wordmark across the top of the page, above the
+   portrait-and-copy grid. */
 .hero-title {
   text-align: center;
   padding-block-start: clamp(12px, 3vw, 32px);
@@ -89,14 +89,6 @@
   letter-spacing: 0.03em;
   line-height: 1.15;
   margin-block-end: 6px;
-}
-
-/* The name, as the hero title used to be set: Tel Aviv Eclectic, gradient. */
-.hero-subtitle {
-  font-size: clamp(1.7rem, 4.6vw, 2.6rem);
-  font-weight: 800;
-  line-height: 1.3;
-  letter-spacing: 0.005em;
 }
 
 .hero-tagline {

@@ -392,7 +392,6 @@ const Render = (() => {
       <div class="container">
         <header class="hero-title reveal">
           <h1><span class="gradient-text">${esc(m.brand || m.name)}</span></h1>
-          ${m.brand ? `<p class="hero-subtitle"><span class="gradient-text">${esc(m.name)}</span></p>` : ''}
         </header>
         <div class="hero">
           <div class="hero-copy reveal">

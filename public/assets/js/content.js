@@ -29,7 +29,7 @@ const SITE_CONTENT = {
     // Rotating words in the hero, shown as: "<prefix> <word>".
     // Keep the words grammatically interchangeable so every combination reads well.
     rotatingPrefix: 'אני',
-    rotatingWords: ['מפתח', 'פותר בעיות', 'בונה אוטומציות', 'נדלק משטויות', 'איש משפחה', 'אשכולית אדומה'],
+    rotatingWords: ['אוהד שפינדל', 'מפתח', 'פותר בעיות', 'בונה אוטומציות', 'נדלק משטויות', 'איש משפחה', 'אשכולית אדומה'],
     // Your photo: drop a file in public/assets/img/ and put the path here.
     // Leave as null to show your initials in a gradient circle instead.
     photo: 'assets/img/ohad_logo.webp',
