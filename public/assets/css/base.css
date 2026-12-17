@@ -141,6 +141,19 @@ ul, ol { list-style: none; }
   color: var(--on-accent);
 }
 
+/* Hide the text caret everywhere except where someone actually types. In the
+   browser's Caret Browsing mode (F7) the caret is drawn wherever you click, in
+   plain paragraphs too, which on a page like this just looks like a bug.
+   `caret-color` is the one CSS handle on it; form fields get it back. */
+body { caret-color: transparent; }
+
+input,
+textarea,
+select,
+[contenteditable] {
+  caret-color: var(--accent-primary);
+}
+
 :focus-visible {
   outline: 2px solid var(--accent-primary);
   outline-offset: 3px;
