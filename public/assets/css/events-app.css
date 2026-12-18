@@ -704,6 +704,9 @@ button { font: inherit; color: inherit; }
 .story-body {
   display: grid;
   gap: 1.4rem;
+  /* same hand as the tagline strip ("הבית של כל האירועים שלכם") */
+  font-family: 'Playpen Sans Hebrew', 'Heebo', sans-serif;
+  font-weight: 300;
   font-size: 1.125rem;
   line-height: 1.85;
   text-align: center;
@@ -715,13 +718,13 @@ button { font: inherit; color: inherit; }
 .story-body .ln { display: block; text-wrap: balance; }
 .story-lead {
   font-size: 1.3em;
-  font-weight: 800;
+  font-weight: 300;
   line-height: 1.6;
   color: var(--ph-purple);
 }
 .story-wish {
   font-size: 1.15em;
-  font-weight: 700;
+  font-weight: 300;
   color: var(--ph-purple);
 }
 .story-note {
@@ -730,6 +733,8 @@ button { font: inherit; color: inherit; }
   border: 2px dashed var(--ph-lavender);
   border-radius: 0.9rem;
   background: rgb(255 209 102 / 0.18);
+  font-family: 'Heebo', sans-serif;
+  font-weight: 400;
   font-size: 0.95em;
   line-height: 1.75;
   color: var(--ph-ink);
@@ -1146,6 +1151,26 @@ button { font: inherit; color: inherit; }
   max-width: 60rem;
   margin-inline: auto;
 }
+.cta-stack { display: flex; flex-direction: column; align-items: center; gap: 1rem; }
+.sticker-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-height: 2.75rem;
+  padding: 0.55rem 1.25rem;
+  border: 3px solid var(--ph-edge);
+  border-radius: 0.6rem;
+  background: var(--ph-fibre), #d8c0d8;
+  box-shadow: 1px 2px 1px var(--ph-contact), 6px 10px 16px var(--ph-cast);
+  color: var(--ph-purple);
+  font-family: var(--font-note);
+  font-size: 1.3rem;
+  line-height: 1.1;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.sticker-link .ic { width: 1.5rem; height: 1.5rem; flex: none; }
+.sticker-link:focus-visible { outline: 3px solid var(--ph-purple); outline-offset: 3px; }
 .closing-mag { display: flex; flex-direction: column; align-items: center; }
 .mag-small { width: min(9.5rem, 40vw); }
 .note-mag2 { margin-top: -0.2rem; translate: -0.8rem 0; }
