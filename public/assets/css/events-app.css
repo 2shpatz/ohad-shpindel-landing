@@ -528,15 +528,6 @@ button { font: inherit; color: inherit; }
 .tagline-wrap .tape-a { inset-inline-start: 1.5rem; }
 .tagline-wrap .tape-b { inset-inline-end: 2rem; }
 
-.cta-wrap { position: relative; margin-top: 1.75rem; }
-/* "בחזרה לאתר האפליקציה" is longer than the other burst labels: a wider
-   burst and a slightly smaller label keep it inside the valleys */
-.burst-long { width: min(24rem, 96vw); padding-block: 2rem; }
-.burst-long .ph-torn-label { font-size: 1.3rem; }
-@media (min-width: 640px) {
-  .burst-long { width: 31rem; padding-block: 2.2rem; }
-  .burst-long .ph-torn-label { font-size: 1.65rem; }
-}
 
 .hero-free {
   grid-column: 1 / -1;
@@ -591,20 +582,15 @@ button { font: inherit; color: inherit; }
     padding-inline: 1.25rem;
   }
   .hero-center { grid-column: 2; grid-row: 1; padding-top: 3.5vh; }
-  /* start side (right): the price sticker; the end side holds the button's note */
+  /* start side (right): the price sticker */
   .hero-free { grid-column: 1; grid-row: 1; padding-top: 1rem; }
   .tagline-wrap .ph-strip { padding: 0.75rem 2rem; }
-  .cta-wrap { margin-top: 1.5rem; }
-  .burst-long { width: min(38rem, 42vw); padding-block: 2.8rem; }
-  .burst-long .ph-torn-label { font-size: clamp(1.65rem, 2vw, 2.1rem); }
 }
 /* short laptop screens (1280x720): keep the first screen to one screen */
 @media (min-width: 1024px) and (max-height: 780px) {
   .hero-logo { width: 26vh; }
   .hero-title .brand-wordmark { font-size: 17vh; }
   .free-inner { width: 9rem; }
-  .cta-wrap { margin-top: 0.75rem; }
-  .burst-long { padding-block: 2.2rem; }
 }
 
 /* ---------- 2. story ---------- */
