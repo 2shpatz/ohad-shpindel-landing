@@ -149,7 +149,7 @@ const SITE_CONTENT = {
       title: 'אירוע פרוע\n\nהבית של כל האירועים שלכם',
       blurb: 'אתר אירועים פרטי משלכם, בחינם: עמוד אורחים מעוצב, אלבומי תמונות משותפים עם האורחים, אישורי הגעה, סידור הושבה וכל ניהול האירוע במקום אחד.',
       tags: ['אתר אינטרנט', 'אירועים', 'חינם'],
-      image: 'assets/img/events-app/logo-hero.webp',
+      image: 'assets/img/events-app/logo-hero.webp?v=2',
       imageFit: 'contain',
       imageBg: '#f6efe6',
       href: '/wild-events',
