@@ -1,5 +1,5 @@
 /* ==================== events-app.js ====================
- * Behaviour for the standalone "אירוע פרוע" page (events-app.html).
+ * Behaviour for the standalone "אירוע פרוע" page (wild-events.html).
  * No inline scripts on the page (CSP: script-src 'self').
  *
  *  - Reveal: each [data-reveal] block gets .in when it scrolls into view; the

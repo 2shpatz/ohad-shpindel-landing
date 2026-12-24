@@ -22,3 +22,6 @@
 # ---------------------------------------------------------------------------
 /pay    https://www.paypal.com/paypalme/ohadshpindel           302
 /pay/*  https://www.paypal.com/paypalme/ohadshpindel/:splat    302
+
+# The app page moved from /events-app to /wild-events (2026-12-24): old shared links keep working.
+/events-app    /wild-events    301

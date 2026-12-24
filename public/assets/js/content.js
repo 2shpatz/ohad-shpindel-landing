@@ -143,7 +143,7 @@ const SITE_CONTENT = {
    * -------------------------------------- */
   projects: [
     {
-      // Has its own page (public/events-app.html, the app's paper look), so
+      // Has its own page (public/wild-events.html, the app's paper look), so
       // the card links there instead of opening a detail view.
       id: 'events-app',
       title: 'אירוע פרוע\n\nהבית של כל האירועים שלכם',
@@ -152,7 +152,7 @@ const SITE_CONTENT = {
       image: 'assets/img/events-app/logo-hero.webp',
       imageFit: 'contain',
       imageBg: '#f6efe6',
-      href: '/events-app',
+      href: '/wild-events',
     },
     {
       id: 'spill-it-out',
